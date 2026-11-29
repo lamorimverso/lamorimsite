@@ -735,6 +735,7 @@ function initRunner() {
   // where Safari may still reject fullscreen for non-video elements.
   const fullscreenButton=$('game-fullscreen');
   const fullscreenNote=$('game-fullscreen-note');
+  const gameViewport=canvas.closest('.game-viewport');
   let fallbackFullscreen=false;
   const fullscreenActive=()=>document.fullscreenElement===section||fallbackFullscreen;
   function reflectFullscreen(){
@@ -742,11 +743,11 @@ function initRunner() {
     document.body.classList.toggle('runner-fullscreen-fallback',fallbackFullscreen);
     const active=fullscreenActive();
     fullscreenButton.setAttribute('aria-pressed',String(active));
-    fullscreenButton.textContent=active?'⛶ Sair da tela cheia':'⛶ Jogar em tela cheia';
+    fullscreenButton.textContent=active?'Sair da tela cheia':'Tela cheia';
+    fullscreenNote.hidden=!fallbackFullscreen;
     fullscreenNote.textContent=fallbackFullscreen
-      ?'O navegador não permite tela cheia nativa. A pista ocupa a área disponível; barras do navegador podem permanecer. Use esta opção para sair.'
-      :active?'Tela cheia ativa. Abra a engrenagem e escolha Sair da tela cheia para voltar.'
-        :'Sem botões direcionais: toque para pular e deslize para desviar ou abaixar. Na corrida, mantenha um dedo parado e toque com o segundo para atirar. Nos chefes, o segundo dedo também dispara.';
+      ?'A pista ocupa a área disponível. As barras do navegador podem permanecer.'
+      :'';
   }
   async function toggleFullscreen(){
     if(document.fullscreenElement===section){
@@ -770,11 +771,17 @@ function initRunner() {
   });
   reflectFullscreen();
   function resize() {
+    // Use the available width to choose the virtual field before CSS fits the
+    // surface to the height. The HUD and the bitmap then use the same edges.
+    const availableWidth=fullscreenActive()?gameViewport.getBoundingClientRect().width:canvas.getBoundingClientRect().width;
+    if(!availableWidth)return;
+    const nextWidth=Math.min(900,Math.max(480,Math.round(availableWidth*1.15)));
+    gameViewport.style.setProperty('--game-track-ratio',nextWidth/WORLD.height);
     const width = canvas.getBoundingClientRect().width;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (!width || (width === measuredWidth && dpr === measuredDpr)) return;
+    if (!width || (width === measuredWidth && dpr === measuredDpr && virtualWidth === nextWidth)) return;
     measuredWidth = width; measuredDpr = dpr;
-    virtualWidth = Math.min(900, Math.max(480, Math.round(width * 1.15)));
+    virtualWidth = nextWidth;
     resizeRun(run,virtualWidth);
     canvas.style.aspectRatio = `${virtualWidth} / ${WORLD.height}`;
     canvas.width = Math.round(width * dpr);
