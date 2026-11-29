@@ -83,13 +83,85 @@
   min-height: 44px;
 }
 #game #game-settings > .game-settings-content {
-  color: #20213b;
-  border-color: #d7daea;
+  --settings-ink: #20213b;
+  --settings-muted: #4d5268;
+  --settings-line: #d7daea;
+  --settings-control: #fff;
+  --settings-surface: #f9f9fd;
+  --settings-active: #eeedff;
+  --settings-accent: #4338a3;
+  background: var(--settings-surface);
+  color: var(--settings-ink);
+  border-color: var(--settings-line);
+  gap: 0;
+  padding: clamp(12px, 2vw, 20px);
   scrollbar-gutter: stable;
 }
+#game:is(:fullscreen, [data-mobile-fullscreen="true"]) #game-settings > .game-settings-content {
+  --settings-ink: #f3f6fc;
+  --settings-muted: #c0ccde;
+  --settings-line: #43516a;
+  --settings-control: #202d41;
+  --settings-surface: #172335;
+  --settings-active: #293d59;
+  --settings-accent: #aacdf3;
+  color-scheme: dark;
+  margin-left: auto;
+  margin-right: 0;
+}
+#game .game-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+#game .game-settings-header h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+#game #game-fullscreen {
+  width: auto;
+  min-height: 44px;
+  flex-shrink: 0;
+  border-color: var(--settings-line);
+  background: var(--settings-active);
+  color: var(--settings-accent);
+  font-size: .875rem;
+}
+#game #game-fullscreen-note { margin: 8px 0 0; }
+#game #game-settings .game-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  align-items: start;
+}
+#game #game-settings .game-options label { font-size: .875rem; }
+#game #game-settings .game-options select {
+  border-color: var(--settings-line);
+  background: var(--settings-control);
+  color: var(--settings-ink);
+  font-size: .875rem;
+}
+#game #game-settings .assist-option { grid-column: 1 / -1; margin: 0; }
+#game #game-assist-note { display: block; color: var(--settings-muted); font-size: .75rem; font-weight: 400; }
+#game #game-settings :is(.game-settings-section, .story-extras, .game-itinerary) {
+  margin-top: 12px;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--settings-line);
+  border-radius: 0;
+  background: transparent;
+}
+#game #game-settings :is(.game-settings-section h4, .story-extras h3, .game-itinerary h3) {
+  margin: 0 0 8px;
+  font-size: .875rem;
+  color: var(--settings-ink);
+}
 #game #game-settings .game-instructions {
-  color: #41465c;
-  font-size: 13px;
+  color: var(--settings-muted);
+  font-size: .875rem;
   line-height: 1.55;
 }
 #game .game-help-line {
@@ -101,25 +173,39 @@
 #game #game-settings .game-options-note,
 #game #game-control-bindings .control-bindings-device,
 #game #game-control-bindings .control-bindings-status {
-  color: #4d5268;
+  color: var(--settings-muted);
   font-size: 12px;
 }
+#game #game-settings :is(.game-options-note a, #game-route li.is-current) { color: var(--settings-accent); }
+#game #game-settings #game-route li:not(.is-current), #game #game-settings .game-route-guide { color: var(--settings-muted); }
+#game #game-settings .game-settings-section + .game-options-note { margin-top: 12px; }
 #game #game-settings select,
 #game #game-control-bindings button,
 #game #game-practice button {
   min-height: 44px;
 }
+#game #game-settings :is(#game-control-bindings, #game-practice button) { color: var(--settings-ink); }
+#game #game-settings :is(#game-control-bindings button, #game-practice button) {
+  border-color: var(--settings-line);
+  background: var(--settings-control);
+  color: var(--settings-ink);
+}
+#game #game-settings :is(#game-control-bindings button, #game-practice button):hover { background: var(--settings-active); }
 #game #game-control-bindings .control-bindings-scroll {
   max-height: 240px;
-  border-color: #d7daea;
+  border-color: var(--settings-line);
 }
+#game #game-control-bindings .control-bindings-table :is(th, td) { border-color: var(--settings-line); }
+#game #game-control-bindings .control-bindings-table thead th { background: var(--settings-control); color: var(--settings-muted); }
+#game #game-control-bindings .control-bindings-table { font-size: .75rem; }
 #game #game-control-bindings .control-binding {
-  font-size: 12px;
+  font-size: .8125rem;
 }
 #game #game-control-bindings .control-binding[aria-pressed="true"] {
-  border-color: #4338a3;
-  background: #eeedff;
-  color: #31277c;
+  border-color: var(--settings-accent);
+  background: var(--settings-active);
+  color: var(--settings-ink);
+  box-shadow: inset 0 0 0 1px var(--settings-accent);
 }
 #game :is(button, a, summary, select, input):focus-visible {
   outline: 3px solid #7257a2;
@@ -158,7 +244,7 @@
     line-height: 1.35;
   }
   #game #game-control-bindings .control-binding {
-    font-size: 11px;
+    font-size: .75rem;
   }
 }
 @media (max-width: 479px) {
@@ -166,6 +252,8 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
+}
+@media (max-width: 370px) {
   #game #game-settings .game-options {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -174,8 +262,23 @@
 #game:is(:fullscreen,[data-mobile-fullscreen="true"]) .game-dashboard #game-stage-name {
   color: #f3f5fa;
 }
-#game:is(:fullscreen,[data-mobile-fullscreen="true"]) :is(.game-sound, .game-settings summary):focus-visible {
-  outline-color: #ffe396;
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) :is(.game-sound, .game-settings summary):focus-visible,
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) .game-settings-content :focus-visible {
+  outline-color: #aacdf3;
+}
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) .game-dashboard .game-heading h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) :is(.game-dashboard .game-sound, .game-settings summary) {
+  background: #202d41;
+  border-color: #43516a;
+  color: #f3f6fc;
+}
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) :is(.game-dashboard .game-sound, .game-settings summary):hover,
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) .game-settings[open] > summary {
+  background: #293d59;
+  border-color: #7592b7;
 }
 
 /* Arena is a navigation choice, not a third runner radio value.
