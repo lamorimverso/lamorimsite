@@ -26,10 +26,10 @@
   <title>Tá na hora, Flávio! · Contagem e minigame</title>
 
   <link rel="stylesheet" href="control-settings.css?v=1c20042497ae">
-  <link rel="stylesheet" href="game.css?v=b2035401df76">
-  <link rel="stylesheet" href="runner-ui.css?v=c24a14a7aedd">
+  <link rel="stylesheet" href="game.css?v=22ffdb0cdca1">
+  <link rel="stylesheet" href="runner-ui.css?v=da4878502ba6">
   <script defer src="page-layout.js?v=69f225a085c7"></script>
-  <script defer src="runner-bootstrap.js?v=38bc6daea705" data-runner="./runner.mjs?v=a74154d85ad6"></script>
+  <script defer src="runner-bootstrap.js?v=38bc6daea705" data-runner="./runner.mjs?v=4d7008ca71de"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -71,6 +71,7 @@
         <div class="game-dashboard">
           <div class="game-heading">
             <h2 id="game-title">Corre, Flávio!</h2>
+            <button type="button" id="game-practice-actions" class="game-practice-link" data-practice-open aria-haspopup="dialog" aria-controls="game-practice-dialog" disabled hidden>Treino</button>
           </div>
         <div class="game-topline">
         <div class="game-scoreboard" aria-label="Placar">
@@ -108,12 +109,6 @@
             <section class="game-settings-section" aria-labelledby="game-bindings-title">
               <h4 id="game-bindings-title">Comandos</h4>
               <div id="game-control-bindings"></div>
-            </section>
-            <section class="story-extras" aria-labelledby="game-practice-title">
-              <h3 id="game-practice-title">Treinar chefões</h3>
-              <button type="button" id="game-exit-practice" class="game-primary" hidden>Voltar à corrida</button>
-              <div id="game-practice" aria-label="Escolher encontro para treino"></div>
-              <p class="game-options-note">Entre direto em qualquer chefe ou travessia da História. O treino começa uma tentativa separada e não altera o recorde da corrida.</p>
             </section>
             <section class="game-itinerary" aria-labelledby="game-itinerary-heading"><h3 id="game-itinerary-heading">Rota e chefões</h3>
               <ol class="game-route" id="game-route" aria-label="Rota da corrida"></ol>
@@ -193,12 +188,27 @@
             <label><input id="game-mode-infinite" type="radio" name="game-mode" value="endless"> Modo Infinito</label>
             <label><input id="game-mode-story" type="radio" name="game-mode" value="story" checked> Modo História</label>
             <a class="game-battle-link" href="battle/">Modo Batalha</a>
+            <button type="button" class="game-practice-link" data-practice-open aria-haspopup="dialog" aria-controls="game-practice-dialog" disabled>Treinar chefões</button>
           </fieldset>
           <button type="button" class="game-primary" id="game-start" disabled>Carregando desenhos…</button>
           <button type="button" class="game-primary" id="game-continue" hidden>Usar continuação</button>
         </div>
         </div>
-        <div class="game-mode-chooser game-result-battle" aria-label="Modo de batalha"><a class="game-battle-link" href="battle/">Modo Batalha · 1 × 1</a></div>
+        <div class="game-mode-chooser game-result-battle" aria-label="Outros modos">
+          <a class="game-battle-link" href="battle/">Modo Batalha · 1 × 1</a>
+          <button type="button" class="game-practice-link" data-practice-open aria-haspopup="dialog" aria-controls="game-practice-dialog" disabled>Treinar chefões</button>
+        </div>
+        <dialog id="game-practice-dialog" class="game-practice-dialog" aria-labelledby="game-practice-title">
+          <header class="game-practice-header">
+            <h3 id="game-practice-title">Treinar chefões</h3>
+            <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
+          </header>
+          <div class="game-practice-body">
+            <p>Escolha um chefão ou travessia da História para começar.</p>
+            <button type="button" id="game-exit-practice" hidden>Voltar à corrida</button>
+            <div id="game-practice" role="group" aria-label="Encontros para treino"></div>
+          </div>
+        </dialog>
         <p class="game-loading-note sr-only" id="game-loading-note" role="status">Preparando os personagens…</p>
 
         <div class="game-feedback">
