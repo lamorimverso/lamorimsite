@@ -7,7 +7,7 @@ import {edgeThreatsFor,drawEdgeThreats} from './runner-edge-cues.mjs?v=b4b61c9e8
 import {drawTerrain,drawSlideContact} from './runner-terrain-art.mjs?v=3108e6f96826';
 import {TERRAIN,terrainSupportAt} from './runner-terrain.mjs?v=b0dd3b328059';
 import {normalizeControls,keyboardActionFor,mouseActionFor,keyLabel} from './runner-control-map.mjs?v=568387e3f764';
-import {createControlSettings} from './runner-control-settings.mjs?v=25524a717d9e';
+import {createControlSettings} from './runner-control-settings.mjs?v=cb7df33aef24';
 import {createGamepadDriver} from './runner-gamepad.mjs?v=18383546c2cd';
 import {HERO_POWERS,heroPowerFor,cycleHeroPower} from './runner-earned-powers.mjs?v=9c3a03f65c5f';
 import {updateCombatHUD} from './runner-combat-hud.mjs?v=c8de03d1fdb1';
@@ -821,7 +821,7 @@ function initRunner() {
       const tip=!counter?.label&&cue?.counterHint;
       ctx.save();ctx.font="750 13px system-ui";ctx.textAlign="center";
       const w=Math.min(246,Math.max(ctx.measureText(hint).width,tip?ctx.measureText(tip).width:0)+18),y=Math.max(86,bossY-115);
-      const x=Math.max(w/2+18,Math.min(virtualWidth-w/2-76,bossX));
+      const x=Math.max(w/2+18,Math.min(virtualWidth-w/2-76,bossX-78-w/2));
       ctx.fillStyle=counter?.label?"#265044ee":"#572f42ee";ctx.beginPath();ctx.roundRect(x-w/2,y-12,w,tip?34:20,5);ctx.fill();
       ctx.fillStyle="#fff";ctx.fillText(hint,x,y+2,w-12);
       if(tip){ctx.font="600 12px system-ui";ctx.fillText(tip,x,y+16,w-12);}
