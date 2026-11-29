@@ -1657,6 +1657,32 @@ test('configurações bloqueiam teclas e controles da pista sem gastar supriment
  }finally{await context.close();}
 });
 
+test('nomes acessíveis dos comandos começam pelo rótulo visível, inclusive durante a captura',async()=>{
+ const {context,page}=await open({viewport:{width:390,height:844}});
+ try{
+  await page.getByRole('button',{name:'Começar corrida',exact:true}).waitFor();
+  await page.locator('#game-settings summary').click();
+  const bindings=page.locator('#game-control-bindings button[data-bind-action]');
+  assert.equal(await bindings.count(),24);
+  async function checkLabel(button){
+   const visible=(await button.textContent()).trim();
+   assert.ok(visible,'comando tem rótulo visível');
+   const prefix=visible.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+   assert.equal(await button.and(page.getByRole('button',{name:new RegExp('^'+prefix)})).count(),1,
+    `o nome acessível começa por "${visible}"`);
+  }
+  for(const button of await bindings.all())await checkLabel(button);
+  for(const device of ['keyboard','mouse']){
+   const button=page.locator(`[data-bind-action="jump"][data-bind-device="${device}"]`);
+   await button.click();
+   assert.equal(await button.getAttribute('aria-pressed'),'true');
+   await checkLabel(button);
+   await page.keyboard.press('Escape');
+   await checkLabel(button);
+  }
+ }finally{await context.close();}
+});
+
 for(const viewport of [{width:568,height:320},{width:844,height:390}])test(`engrenagem ampliada cabe em paisagem e Esc cancela a captura: ${viewport.width}px`,async()=>{
  const {context,page,errors}=await open({viewport});
  try{

@@ -82,9 +82,10 @@ export function createControlSettings({root,controls,onChange=()=>{},onCaptureCh
     const active=capture?.action.id===action.id&&capture?.type===type;
     const binding=current[type][action.id];
     const label=type==='mouse'?mouseButtonLabel(binding):binding.map(type==='keyboard'?keyLabel:gamepadBindingLabel).join(' / ');
-    button.textContent=active?(type==='mouse'?'Clique…':'Aguardando…'):label;
+    const visibleLabel=active?(type==='mouse'?'Clique…':'Aguardando…'):label;
+    button.textContent=visibleLabel;
     button.title=label;
-    button.setAttribute('aria-label',`Alterar ${deviceLabel}: ${action.label} (${label})`);
+    button.setAttribute('aria-label',`${visibleLabel} — ${action.label}, ${deviceLabel}`);
     button.setAttribute('aria-pressed',String(active));
    }
   }
