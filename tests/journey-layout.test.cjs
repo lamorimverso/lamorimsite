@@ -343,11 +343,11 @@ for(const viewport of [{width:320,height:568},{width:390,height:844},{width:568,
  const {context,page,errors}=await open(viewport);
  try{
   const options=page.locator('#game-ready-actions #game-mode-chooser');
-  const [infinite,story,battle]=await Promise.all([options.locator('label').nth(0).boundingBox(),options.locator('label').nth(1).boundingBox(),options.locator('.game-battle-link').boundingBox()]);
+  const [infinite,story,battle,practice]=await Promise.all([options.locator('label').nth(0).boundingBox(),options.locator('label').nth(1).boundingBox(),options.locator('.game-battle-link').boundingBox(),options.getByRole('button',{name:'Treinar chefões'}).boundingBox()]);
   const group=await options.boundingBox();
-  assert.ok(infinite&&story&&battle&&group);
-  assert.ok(infinite.x+infinite.width<=story.x+1&&story.x+story.width<=battle.x+1,'três opções na mesma linha, sem sobreposição');
-  for(const rect of [infinite,story,battle])assert.ok(Math.abs(rect.y-story.y)<2&&rect.x>=group.x-1&&rect.x+rect.width<=group.x+group.width+1&&rect.height>=44,'alvos de toque e limites do seletor');
+  assert.ok(infinite&&story&&battle&&practice&&group);
+  assert.ok(infinite.x+infinite.width<=story.x+1&&story.x+story.width<=battle.x+1&&battle.x+battle.width<=practice.x+1,'quatro opções na mesma linha, sem sobreposição');
+  for(const rect of [infinite,story,battle,practice])assert.ok(Math.abs(rect.y-story.y)<2&&rect.x>=group.x-1&&rect.x+rect.width<=group.x+group.width+1&&rect.height>=44,'alvos de toque e limites do seletor');
   assert.equal(await page.locator('.game-result-battle').isVisible(),false);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await Promise.all([page.waitForURL('**/tanahoraflavio/battle/'),options.getByRole('link',{name:'Modo Batalha',exact:true}).click()]);

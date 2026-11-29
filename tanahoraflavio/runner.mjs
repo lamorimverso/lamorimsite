@@ -35,13 +35,14 @@ import {createPressGate,createHeldSources} from './runner-input.mjs?v=bbf7f3e165
 function initRunner() {
   const ui=createPresentationDOM(document),$=ui.get;
   const canvas = $("runner-canvas"), section = $("game");
+  const practiceDialog=$("game-practice-dialog");
   if (!canvas || !section) return;
   // Uma aba pode ter conservado o HTML anterior enquanto os módulos já
   // mudaram. Atualizar a página uma vez evita inicializar sobre IDs antigos.
-  if(!$("game-stage-progress")||!$("game-control-bindings")||!$("game-combat-hud")||!$("game-hero-health")||!$("game-power-charge")||!$("game-weapon-cycle")||!$("game-power-reward")||!$("game-reserve-shield")||!$("game-aid-status")||!$("game-effects")||!$("game-assist")||$("game-options-panel")||!$("game-attack")||!$("game-jacare-progress")||!$("game-jacare-count")||!$("game-jacare-hint")||!$("game-support-retry")||!$("game-settings")||!$("game-fullscreen")||!$("game-fullscreen-note")||!$("game-start-hint")||!$("game-battle-cue")||!$("game-practice")||!$("game-exit-practice")||!$("game-route")||!$("game-result-actions")||!$("game-ready-actions")||!$("game-controls")||!$("game-continue")||!$("game-form-status")||$("game-expand")||!$("game-sound-label")||!$("game-voice-note")||!$("game-captured")||!$("countdown-layout")||$("game-jump")||$("game-progress")){
+  if(!$("game-stage-progress")||!$("game-control-bindings")||!$("game-combat-hud")||!$("game-hero-health")||!$("game-power-charge")||!$("game-weapon-cycle")||!$("game-power-reward")||!$("game-reserve-shield")||!$("game-aid-status")||!$("game-effects")||!$("game-assist")||$("game-options-panel")||!$("game-attack")||!$("game-jacare-progress")||!$("game-jacare-count")||!$("game-jacare-hint")||!$("game-support-retry")||!$("game-settings")||!$("game-fullscreen")||!$("game-fullscreen-note")||!$("game-start-hint")||!$("game-battle-cue")||!practiceDialog||!$("game-practice-actions")||!$("game-practice")||!$("game-exit-practice")||!$("game-route")||!$("game-result-actions")||!$("game-ready-actions")||!$("game-controls")||!$("game-continue")||!$("game-form-status")||$("game-expand")||!$("game-sound-label")||!$("game-voice-note")||!$("game-captured")||!$("countdown-layout")||$("game-jump")||$("game-progress")){
     const url=new URL(location.href);
-    if(url.searchParams.get("ui")!=="20261126-direct-practice"){
-      url.searchParams.set("ui","20261126-direct-practice");location.replace(url.href);
+    if(url.searchParams.get("ui")!=="20261129-practice-menu"){
+      url.searchParams.set("ui","20261129-practice-menu");location.replace(url.href);
     }else{
       const button=$("game-start"),note=$("game-loading-note");
       if(button){button.disabled=false;button.textContent="Recarregar jogo";button.addEventListener("click",()=>location.reload(),{once:true});}
@@ -77,7 +78,8 @@ function initRunner() {
   $("game-crouch-mode").value=preferences.crouchMode;
   $("game-effects").value=preferences.effects;
   $("game-assist").checked=preferences.assisted;
-  const controlsOpen=()=>$("game-settings").open;
+  const practiceOpeners=section.querySelectorAll("[data-practice-open]");
+  const controlsOpen=()=>$("game-settings").open||practiceDialog.open;
   const isFireKey=code=>keyboardActionFor(preferences.controls,code)==='fire';
   const readControlLabels=createControlLabelReader();
   const controlLabels=()=>readControlLabels(preferences.controls);
@@ -328,9 +330,11 @@ function initRunner() {
       lastRaidKey="";
     }
     ui.prop("game-start",'disabled',!spritesReady&&!spritesFailed);
+    for(const button of practiceOpeners)ui.prop(button,'disabled',!spritesReady);
     for(const button of $("game-practice").children)ui.prop(button,'disabled',!spritesReady);
     ui.text("game-start",!spritesReady?(spritesFailed?"Tentar carregar desenhos":"Carregando desenhos · "+loadedSprites+"/"+CORE_SPRITE_SHEET_COUNT):run.practice?"Repetir treino":run.status==="ready"?"Começar corrida":run.status==="won"?"Jogar novamente":run.status==="over"?"Tentar de novo":"Recomeçar corrida");
     ui.prop('game-exit-practice','hidden',!run.practice);
+    ui.prop('game-practice-actions','hidden',!run.practice);
     ui.prop("game-loading-note",'hidden',spritesReady);
     $("game-loading-note").classList.toggle("sr-only",!spritesFailed);
     ui.prop("game-support-status",'hidden',!supportFailed);
@@ -361,7 +365,7 @@ function initRunner() {
     ui.prop("game-start-hint",'hidden',run.status!=="ready");
     if(run.status==="won"){
       ui.text("game-overlay-title",run.practice?"Treino concluído!":"História concluída!");
-      ui.text("game-overlay-copy",run.practice?"Você superou "+run.practice.name+". Repita o treino ou escolha outro encontro na engrenagem.":campaignResultText(run,score));
+      ui.text("game-overlay-copy",run.practice?"Você superou "+run.practice.name+". Repita o treino ou troque de chefão.":campaignResultText(run,score));
       ui.text("game-overlay-badge","Vitória fictícia");
       if(lastStatus!=="won")section.dispatchEvent(new Event("runner:won"));
     }
@@ -386,13 +390,13 @@ function initRunner() {
   }
 
   function schedule() {
-    if (!frameId && run.status === "running" && !document.hidden && windowFocused && inView && !$("game-settings").open) frameId = requestAnimationFrame(frame);
+    if (!frameId && run.status === "running" && !document.hidden && windowFocused && inView && !controlsOpen()) frameId = requestAnimationFrame(frame);
   }
   // Configuração, aba oculta e perda de foco suspendem a simulação e os comandos mantidos.
   function syncActivity() {
     cancelAnimationFrame(frameId);frameId=0;
     resetFrameClock(frameClock,performance.now());previousSceneryDistance=run.distance;
-    if(document.hidden||!windowFocused||!inView||$("game-settings").open||run.status!=="running"){
+    if(document.hidden||!windowFocused||!inView||controlsOpen()||run.status!=="running"){
       audio.stop();lastRaidKey="";clearControls();
     }
     schedule();
@@ -408,7 +412,7 @@ function initRunner() {
   function playPlayerImpact(){if(!audio.enemyImpact(run.lastHit?.actor,run.lastHit?.type))audio.effect('hit');}
   function frame(now) {
     frameId=0;if(run.status!=="running")return;
-    if($("game-settings").open){resetFrameClock(frameClock,now);return;}
+    if(controlsOpen()){resetFrameClock(frameClock,now);return;}
     gamepadDriver?.poll();
     const timing=advanceFrameClock(frameClock,now);
     const before={hp:run.player.hp,hit:run.lastHit,collected:run.collected,boss:run.boss?.type,jacare:run.player.isJacare,
@@ -485,6 +489,8 @@ function initRunner() {
     run=createRun({assisted:preferences.assisted,mode:practiceId?"story":selectedMode(),practiceId,manualStory:false});run.supportAvailable=supportReady;run.viewportWidth=virtualWidth;startRun(run);encounterSounds.reset(run);movementSounds.reset(run);landingUntil=0;crouchPose=slidePose=slideTravel=0;lastPoseElapsed=0;
     if(!supportReady)prepareSupport();
     $("game-settings").open=false;
+    if(practiceDialog.open)practiceDialog.close();
+    if(practiceId)canvas.scrollIntoView({block:'nearest'});
     crouchPose=slidePose=slideTravel=0;
     lastCollected=0;lastPower="";lastStatus="";lastEvents=0;lastLives=1;
     resetFrameClock(frameClock,performance.now());
@@ -555,6 +561,17 @@ function initRunner() {
   function restart(){begin(run.practice?.id);}
   $("game-start").addEventListener("click",restart);
   $("game-exit-practice").addEventListener('click',()=>begin());
+  for(const button of practiceOpeners){
+    button.addEventListener('click',()=>{
+      $("game-settings").open=false;
+      practiceDialog.showModal();
+      syncActivity();updateUI();draw();
+    });
+  }
+  practiceDialog.addEventListener('close',()=>{
+    if(run.status==='running')canvas.focus({preventScroll:true});
+    syncActivity();updateUI();draw();
+  });
   $("game-mode-chooser").addEventListener("change",()=>{if(run.status==="ready"){run.mode=selectedMode();run.manualStory=false;updateUI();draw();}});
   for(const b of [...campaignRows,...STORY_OPTIONAL_IDS.map(optionalStoryBossAt)]){
     const button=document.createElement('button');
@@ -1046,7 +1063,7 @@ function initRunner() {
   }
   controlSettings=createControlSettings({root:$('game-control-bindings'),controls:preferences.controls,onChange:applyControls,onCaptureChange:()=>clearControls()});
   gamepadDriver=createGamepadDriver({getControls:()=>run.status==='ballot'?ballotControls:preferences.controls,
-    canPlay:()=>spritesReady&&!document.hidden&&windowFocused&&(run.status==='ballot'?(()=>{const r=$('game-ballot').getBoundingClientRect();return r.height>0&&r.bottom>0&&r.top<innerHeight;})():inView)&&!$('game-settings').open&&!controlSettings.capturing,
+    canPlay:()=>spritesReady&&!document.hidden&&windowFocused&&(run.status==='ballot'?(()=>{const r=$('game-ballot').getBoundingClientRect();return r.height>0&&r.bottom>0&&r.top<innerHeight;})():inView)&&!controlsOpen()&&!controlSettings.capturing,
     onAction:padAction,onDevice:state=>controlSettings.setDevice(state),onCapture:pads=>controlSettings.pollCapture(pads)});
   $('game-settings').addEventListener('toggle',()=>{syncActivity();updateUI();draw();});
   const pollControllerOutsideGame=()=>{if(run.status!=='running'||$('game-settings').open)gamepadDriver.poll();};
