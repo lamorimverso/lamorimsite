@@ -18,8 +18,8 @@ const storyStages=[
 const crossings=['fiscal','povo','renato-freitas'];
 const settings={mode:'story',seed:17};
 
-function enterPractice(practiceId,width=900,assisted=false){
- const run=core.createRun({...settings,practiceId,assisted});
+function enterPractice(practiceId,width=900,assisted=false,seed=settings.seed){
+ const run=core.createRun({...settings,practiceId,assisted,seed});
  core.resizeRun(run,width);
  core.startRun(run);
  core.advanceRun(run,DT);
@@ -205,5 +205,43 @@ test('every direct arena exposes its own authored opening and windup before its 
    assert.ok(poses.size>1,`${label}: static arena pose`);
    assert.equal(run.shotsFired,0,label);
   }
+ }
+});
+
+test('every ground practice encounter preserves continuous movement and a mobile reaction corridor across seeds',()=>{
+ const ids=storyStages.flatMap(([,mandatory,optional])=>[...mandatory,...optional]).filter(id=>!crossings.includes(id));
+ assert.equal(ids.length,19);
+ for(const id of ids)for(const width of [480,900])for(const assisted of [false,true])for(const seed of [17,31]){
+  const run=enterPractice(id,width,assisted,seed),boss=run.boss;
+  const label=`${id}/${width}/assisted=${assisted}/seed=${seed}`;
+  assert.equal(boss?.platformer,true,label);
+  let prior,minY=Infinity,maxY=-Infinity;
+  for(let i=0;i<1200;i++){
+   const pose=bossArenaPose({...boss,age:1.1+i*DT,phase:'recover'},width);
+   assert.ok(Number.isFinite(pose.x)&&Number.isFinite(pose.platformY),label);
+   assert.ok(pose.x>=width-132&&pose.x<=width-52,label+' corridor');
+   assert.ok(pose.platformY>=0&&pose.platformY<=96,label+' height');
+   if(prior)assert.ok(Math.hypot(pose.x-prior.x,pose.platformY-prior.platformY)<8,label+' continuity');
+   minY=Math.min(minY,pose.platformY);maxY=Math.max(maxY,pose.platformY);prior=pose;
+  }
+  assert.equal(minY,0,label+' landing');
+  assert.ok(maxY>=60,label+' leap');
+ }
+});
+
+test('each practice encounter remains winnable using controls on an independent seed',()=>{
+ const ids=storyStages.flatMap(([,mandatory,optional])=>[...mandatory,...optional]);
+ for(const id of ids)for(const width of [480,900])for(const assisted of [false,true]){
+  const run=enterPractice(id,width,assisted,31);
+  const label=`${id}/${width}/assisted=${assisted}/seed=31`;
+  for(let frame=0;frame<120*100&&run.status==='running';frame++){
+   pilotCounter(run);
+   core.advanceRun(run,DT);
+  }
+  assert.equal(run.status,'won',label+' '+JSON.stringify(run.lastHit));
+  assert.equal(run.lastBoss,id,label);
+  assert.equal(run.boss,null,label);
+  assert.equal(run.nextBossAt,Infinity,label);
+  if(crossings.includes(id))assert.equal(run.shotsFired,0,label);
  }
 });
