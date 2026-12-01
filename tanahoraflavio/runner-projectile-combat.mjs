@@ -211,7 +211,9 @@ export function advanceHeroShots(run,dt){
   const progress=Math.min(1,shot.age/(shot.flightFor||1)),previous=Math.min(1,Math.max(0,shot.age-dt)/(shot.flightFor||1));
   shot.y+=shot.vy*dt+shotLift(shot.behavior,progress)-shotLift(shot.behavior,previous);
   if(shot.age>3||shot.x<-40||shot.x>visibleWidth(run)+40||shot.y<-50||shot.y>360)return false;
-  const radius=shot.behavior==='wave'?Math.min(34,shot.radius+shot.age*30):shot.radius||0;
+  // The inherited hammer peaks near its planned impact, unlike the Maestro's orbit.
+  if(shot.powerId==='xandao')shot.impactRadius=16*Math.max(0,1-Math.abs(shot.age/(shot.flightFor||1)-.85)/.15);
+  const radius=(shot.behavior==='wave'?Math.min(34,shot.radius+shot.age*30):shot.radius||0)+(shot.impactRadius||0);
   for(const o of run.obstacles){
    if(!isHostileProjectile(o)||!segmentHitsBox(shot,o.x,o.x+o.width,o.y-o.height/2,o.y+o.height/2,radius))continue;
    interceptProjectile(run,shot,o);
