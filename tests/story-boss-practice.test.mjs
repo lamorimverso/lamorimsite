@@ -245,3 +245,27 @@ test('each practice encounter remains winnable using controls on an independent 
   if(crossings.includes(id))assert.equal(run.shotsFired,0,label);
  }
 });
+
+
+test('hammer reward remains winnable against its next Story boss using controls across widths and seeds',()=>{
+ for(const width of [480,900])for(const assisted of [false,true])for(const seed of [17,31]){
+  const run=enterPractice('rick',width,assisted,seed);
+  const label=`rick/hammer/${width}/assisted=${assisted}/seed=${seed}`;
+  assert.ok(run.ownedPowers.includes('xandao'),label);
+  assert.equal(core.equipHeroPower(run,'xandao'),true,label);
+  let launched=false,expanded=false;
+  for(let frame=0;frame<120*100&&run.status==='running';frame++){
+   pilotCounter(run);
+   core.advanceRun(run,DT);
+   for(const shot of run.heroShots){
+    if(shot.powerId!=='xandao')continue;
+    launched=true;
+    if(shot.impactRadius>0)expanded=true;
+   }
+  }
+  assert.ok(launched,label+' fired hammer');
+  assert.ok(expanded,label+' reached timed expansion');
+  assert.equal(run.status,'won',label+' '+JSON.stringify(run.lastHit));
+  assert.equal(run.lastBoss,'rick',label);
+ }
+});
