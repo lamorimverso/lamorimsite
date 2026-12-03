@@ -269,3 +269,26 @@ test('hammer reward remains winnable against its next Story boss using controls 
   assert.equal(run.lastBoss,'rick',label);
  }
 });
+
+test('Rick signal reward remains winnable against Joice in Story practice across widths and seeds',()=>{
+ for(const width of [480,900])for(const assisted of [false,true])for(const seed of [17,31]){
+  const run=enterPractice('joice',width,assisted,seed);
+  const label=`joice/signal/${width}/assisted=${assisted}/seed=${seed}`;
+  assert.ok(run.ownedPowers.includes('rick'),label);
+  assert.equal(core.equipHeroPower(run,'rick'),true,label);
+  let launched=false,expanded=false;
+  for(let frame=0;frame<120*100&&run.status==='running';frame++){
+   pilotCounter(run);
+   core.advanceRun(run,DT);
+   for(const shot of run.heroShots){
+    if(shot.powerId!=='rick')continue;
+    launched=true;
+    if(shot.signalRadius>shot.radius+6)expanded=true;
+   }
+  }
+  assert.ok(launched,label+' fired signal');
+  assert.ok(expanded,label+' expanded signal');
+  assert.equal(run.status,'won',label+' '+JSON.stringify(run.lastHit));
+  assert.equal(run.lastBoss,'joice',label);
+ }
+});

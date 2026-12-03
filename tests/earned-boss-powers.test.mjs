@@ -87,3 +87,20 @@ test('martelo herdado amplia temporariamente a colisão real perto do impacto, s
   else assert.equal(shot.impactRadius,undefined,label);
  }
 });
+
+test('pulso herdado de Rick alterna alcance real, ao contrário da onda crescente de Joice',()=>{
+ for(const target of ['body','projectile'])for(const [id,age,expected,radius] of [
+  ['rick',.19,true,34],['rick',.39,false,11],['rick',.59,true,34],
+  ['joice',.19,false,null],['joice',.39,true,null],['joice',.59,true,null]
+ ]){
+  const r=make();core.grantBossPower(r,id);assert.equal(core.attackRun(r),true);
+  const shot=r.heroShots[0];Object.assign(shot,{x:200,y:70,vx:0,vy:0,age,flightFor:1});
+  const body=target==='body'?{type:'pf',x:226,width:12,height:90,speed:0}:
+   {type:'message',x:226,width:12,height:12,y:70,speed:0,projectile:true,launched:true};
+  r.obstacles=[body];advanceHeroShots(r,.01);
+  const label=id+'/'+age+'/'+target;
+  assert.equal(!!body.destroyed,expected,label);
+  if(id==='rick')assert.ok(Math.abs(shot.signalRadius-radius)<1e-6,label);
+  else assert.equal(shot.signalRadius,undefined,label);
+ }
+});
