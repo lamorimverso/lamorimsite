@@ -4,7 +4,7 @@ import * as core from '../runner-core.mjs';
 import * as difficulty from '../runner-difficulty.mjs?v=9c65e484cb70';
 import * as geometry from '../runner-run-geometry.mjs?v=6561adb004e2';
 import * as random from '../runner-random.mjs?v=8de9f87c7593';
-import * as combat from '../runner-projectile-combat.mjs?v=ef8d02a97e19';
+import * as combat from '../runner-projectile-combat.mjs?v=9e6d53b3f5e6';
 import * as state from '../runner-run-state.mjs?v=376084611be1';
 import * as boss from '../runner-boss-rules.mjs?v=c153f9a51b4d';
 import * as timing from '../runner-threat-timing.mjs?v=f309aa6ac16a';
