@@ -124,3 +124,10 @@ test('mala de Boulos faz um arco longo e dois curtos, jardineira mantém três a
   assert.ok(Math.abs(samples[7])<1e-7,id+' landing');
  }
 });
+
+
+test('descrições de Rick e Boulos refletem as trajetórias distintas na corrida',async()=>{
+ const {HERO_POWERS}=await import('../tanahoraflavio/runner-earned-powers.mjs');
+ assert.match(HERO_POWERS.rick.description,/expande e contrai/);
+ assert.match(HERO_POWERS.boulos.description,/um salto longo e dois curtos/);
+});

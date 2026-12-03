@@ -1,6 +1,6 @@
-import {ROSTER,STAGES,WIDTH,GROUND,STEP,createBattle,stepBattle,randomMatchup} from './battle-core.mjs?v=db9294d55fd9';
-import {drawActor,loadSprites,drawProjectile} from '../runner-art.mjs?v=09d8f463339d';
-import {drawHoverEnemy} from '../runner-boss-art.mjs?v=f9894621010e';
+import {ROSTER,STAGES,WIDTH,GROUND,STEP,createBattle,stepBattle,randomMatchup} from './battle-core.mjs?v=cde70e936a8f';
+import {drawActor,loadSprites,drawProjectile} from '../runner-art.mjs?v=ffb525c4870a';
+import {drawHoverEnemy} from '../runner-boss-art.mjs?v=67e13d2957b2';
 import {drawCombatSprite} from '../runner-sprites.mjs?v=6eb9a984d6e6';
 import {drawScenery} from '../runner-scenery.mjs?v=f18cb77b75fc';
 const $=id=>document.getElementById(id),canvas=$('canvas'),c=canvas.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
