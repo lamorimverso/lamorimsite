@@ -104,3 +104,23 @@ test('pulso herdado de Rick alterna alcance real, ao contrário da onda crescent
   else assert.equal(shot.signalRadius,undefined,label);
  }
 });
+
+
+test('mala de Boulos faz um arco longo e dois curtos, jardineira mantém três arcos uniformes',()=>{
+ for(const id of ['boulos','guilherme']){
+  const r=make();core.resizeRun(r,900);core.grantBossPower(r,id);assert.equal(core.attackRun(r),true);
+  const shot=r.heroShots[0],initialY=shot.y,initialX=shot.x,flight=shot.flightFor,dt=flight/8;
+  const samples=[];
+  for(let i=1;i<=8;i++){
+   advanceHeroShots(r,dt);
+   assert.ok(r.heroShots.includes(shot),id+' uninterrupted flight');
+   const u=i/8,expected=id==='boulos'?(u<.5?42*Math.sin(u*2*Math.PI):18*Math.abs(Math.sin((u-.5)*4*Math.PI))):28*Math.abs(Math.sin(u*Math.PI*3));
+   const lift=shot.y-initialY-shot.vy*shot.age;
+   assert.ok(Math.abs(lift-expected)<1e-7,id+'/'+u+' lift '+lift);
+   assert.ok(Math.abs(shot.x-initialX-shot.vx*shot.age)<1e-7,id+'/'+u+' aim');
+   samples.push(lift);
+  }
+  if(id==='boulos'){assert.ok(samples[1]>40);assert.ok(samples[4]<19);assert.ok(Math.abs(samples[3])<1e-7);}
+  assert.ok(Math.abs(samples[7])<1e-7,id+' landing');
+ }
+});
