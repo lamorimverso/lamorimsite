@@ -155,6 +155,41 @@ test('second finger fires in boss encounter, releasing it does not interrupt fir
   verifyErrors(errors);
  }finally{await context.close();}
 });
+for(const mode of ['story','endless'])for(const releasePrimaryFirst of [false,true])
+test(`stationary two-finger route fire hits an enemy without jumping: ${mode}, primary first ${releasePrimaryFirst}`,async()=>{
+ const {context,page,errors}=await beginMobile({width:390,height:844},{mode});
+ try{
+  const before=await page.evaluate(()=>{
+   const r=__touchRun;
+   r.obstacles=[{type:'pf',x:r.player.x+180,width:34,height:80,speed:0,action:'jump'}];
+   return {distance:r.distance,ammo:r.ammo};
+  });
+  await touch(page,'pointerdown',601);
+  await touch(page,'pointerdown',602,{primary:false,x:160,y:125});
+  assert.equal(await page.evaluate(()=>__touchRun.player.attackHeld),true,'stationary supporting finger enables route fire');
+  await page.waitForFunction(()=>__touchRun.defeatedEnemies===1);
+  const after=await page.evaluate(()=>({boss:__touchRun.boss,distance:__touchRun.distance,ammo:__touchRun.ammo,shots:__touchRun.shotsFired}));
+  assert.equal(after.boss,null);
+  assert.ok(after.distance>before.distance,'the route keeps advancing while shooting');
+  assert.ok(after.shots>0&&after.ammo<before.ammo,'real shots consume the existing route ammunition');
+  if(releasePrimaryFirst){
+   await touch(page,'pointerup',601);
+   assert.equal(await page.evaluate(()=>__touchRun.player.attackHeld),true,'the second finger remains in control of fire');
+  }
+  await touch(page,releasePrimaryFirst?'pointercancel':'pointerup',602,{primary:false,x:160,y:125});
+  if(!releasePrimaryFirst)await touch(page,'pointerup',601);
+  const released=await page.evaluate(()=>({held:__touchRun.player.attackHeld,y:__touchRun.player.y,velocity:__touchRun.player.velocity,shots:__touchRun.shotsFired,elapsed:__touchRun.elapsed}));
+  assert.equal(released.held,false,'releasing or cancelling the firing touch stops fire');
+  assert.equal(released.y,0,'the supporting touch is not also a jump');
+  assert.equal(released.velocity,0);
+  await page.waitForFunction(elapsed=>__touchRun.elapsed>elapsed+.4,released.elapsed);
+  assert.equal(await page.evaluate(()=>__touchRun.shotsFired),released.shots,'no stale touch keeps firing');
+  await touch(page,'pointerdown',603);
+  await touch(page,'pointerup',603);
+  await page.waitForFunction(()=>__touchRun.player.y>0);
+  verifyErrors(errors);
+ }finally{await context.close();}
+});
 test('desktop preserves original keyboard controls and no mobile buttons appear',async()=>{
  const context=await browser.newContext({viewport:{width:900,height:720}});
  try{
@@ -220,5 +255,22 @@ test('clean fullscreen header stays separate from canvas and keeps gear accessib
   assert.equal(overlap(r.sound,r.settings),false);
   assert.ok(r.settings.right<=r.viewportWidth+1);
   assert.deepEqual(errors,[]);
+ }finally{await context.close();}
+});
+
+for(const mode of ['story','endless'])for(const direction of [-1,1])
+test(`gesto baixo permite deslize nas duas direções: ${mode}, ${direction}`,async()=>{
+ const {context,page,errors}=await beginMobile({width:390,height:844},{mode});
+ try{
+  const before=await page.evaluate(()=>{const r=__touchRun;r.player.x=r.viewportWidth/2;return {x:r.player.x,distance:r.distance};});
+  await touch(page,'pointerdown',711,{x:140,y:100});
+  await touch(page,'pointermove',711,{x:140,y:155});
+  await page.waitForFunction(()=>__touchRun.player.crouchHeld);
+  await touch(page,'pointermove',711,{x:140+direction*70,y:155});
+  await page.waitForFunction(d=>__touchRun.player.sliding&&__touchRun.player.moveHeld===d,direction);
+  await page.waitForFunction(({x,d,distance})=>(__touchRun.player.x-x)*d>10&&__touchRun.distance>distance,{x:before.x,d:direction,distance:before.distance});
+  await touch(page,'pointercancel',711);
+  assert.deepEqual(await page.evaluate(()=>({move:__touchRun.player.moveHeld,crouch:__touchRun.player.crouchHeld,slide:__touchRun.player.sliding})),{move:0,crouch:false,slide:false});
+  verifyErrors(errors);
  }finally{await context.close();}
 });

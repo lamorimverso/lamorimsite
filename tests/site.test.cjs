@@ -376,6 +376,7 @@ test('referência minimalista mantém mesma hierarquia no desktop e celular sem 
 test('jogo minimalista mostra só a pista, placar essencial e controles em todas as telas', async () => {
   const {context,page,errors}=await open();
   try {
+    await page.waitForFunction(()=>!document.getElementById('game-start').disabled);
     for(const width of [320,390,768,1024,1440]){
       await page.setViewportSize({width,height:900});
       await page.locator('#runner-canvas').waitFor({state:'visible'});

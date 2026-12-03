@@ -1,0 +1,398 @@
+/* Alpha visual da corrida: somente apresentação, sem alterar dimensões ou regras. */
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) {
+  --alpha-accent: #4338a3;
+  --alpha-ink: #20213b;
+  --alpha-muted: #555a72;
+  --alpha-line: #d7daea;
+  background: #f8f9fd;
+  border-color: var(--alpha-line);
+  box-shadow: 0 8px 28px #24264b12;
+}
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-heading h2 {
+  color: var(--alpha-ink);
+  letter-spacing: -.035em;
+}
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-dashboard .game-scoreboard {
+  background: #fff;
+  border-color: var(--alpha-line);
+  box-shadow: none;
+}
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-dashboard .game-scoreboard strong {
+  color: var(--alpha-ink);
+}
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-dashboard .game-scoreboard span,
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-dashboard .game-stage-clock {
+  color: var(--alpha-muted);
+}
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-dashboard .game-stage-progress {
+  background: #e0e3f0;
+}
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-dashboard .game-stage-progress > span {
+  background: var(--alpha-accent);
+}
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-viewport {
+  border-color: var(--alpha-line);
+  box-shadow: none;
+}
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-mode-chooser label,
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-mode-chooser :is(.game-battle-link, .game-practice-link) {
+  background: #fff;
+  color: var(--alpha-ink);
+  border-color: var(--alpha-line);
+}
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-mode-chooser label:has(input:checked) {
+  background: #eeedff;
+  color: #31277c;
+  border-color: var(--alpha-accent);
+  box-shadow: inset 0 0 0 1px var(--alpha-accent);
+}
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-mode-chooser input {
+  accent-color: var(--alpha-accent);
+}
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-mode-chooser label:has(input:focus-visible),
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-mode-chooser :is(.game-battle-link, .game-practice-link):focus-visible {
+  outline: 2px solid var(--alpha-accent);
+  outline-offset: 2px;
+}
+
+/* UI follow-up: scope to the runner, preserve canvas geometry and input events. */
+#game .game-dashboard .game-scoreboard #game-form-status {
+  color: #683a24;
+  background: #f9e8d2;
+}
+#game .game-dashboard .game-stage-clock {
+  max-width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+#game .game-dashboard .game-stage-header {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+}
+#game .game-dashboard .game-stage-header > div:first-child {
+  min-width: 0;
+}
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-controls #game-start:not(:disabled) {
+  background: var(--alpha-accent);
+  border-color: var(--alpha-accent);
+  color: #fff;
+}
+#game:not(:fullscreen):not([data-mobile-fullscreen="true"]) .game-controls #game-start:not(:disabled):hover {
+  background: #352a87;
+}
+#game .game-mode-chooser :is(.game-battle-link, .game-practice-link) {
+  min-height: 44px;
+}
+#game #game-settings > .game-settings-content {
+  --settings-ink: #20213b;
+  --settings-muted: #4d5268;
+  --settings-line: #d7daea;
+  --settings-control: #fff;
+  --settings-surface: #f9f9fd;
+  --settings-active: #eeedff;
+  --settings-accent: #4338a3;
+  background: var(--settings-surface);
+  color: var(--settings-ink);
+  border-color: var(--settings-line);
+  gap: 0;
+  padding: clamp(12px, 2vw, 20px);
+  scrollbar-gutter: stable;
+}
+#game:is(:fullscreen, [data-mobile-fullscreen="true"]) #game-settings > .game-settings-content {
+  --settings-ink: #f3f6fc;
+  --settings-muted: #c0ccde;
+  --settings-line: #43516a;
+  --settings-control: #202d41;
+  --settings-surface: #172335;
+  --settings-active: #293d59;
+  --settings-accent: #aacdf3;
+  color-scheme: dark;
+  margin-left: auto;
+  margin-right: 0;
+}
+#game .game-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+#game .game-settings-header h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+#game #game-fullscreen {
+  width: auto;
+  min-height: 44px;
+  flex-shrink: 0;
+  border-color: var(--settings-line);
+  background: var(--settings-active);
+  color: var(--settings-accent);
+  font-size: .875rem;
+}
+#game #game-fullscreen-note { margin: 8px 0 0; }
+#game #game-settings .game-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  align-items: start;
+}
+#game #game-settings .game-options label { font-size: .875rem; }
+#game #game-settings .game-options select {
+  border-color: var(--settings-line);
+  background: var(--settings-control);
+  color: var(--settings-ink);
+  font-size: .875rem;
+}
+#game #game-settings .assist-option { grid-column: 1 / -1; margin: 0; }
+#game #game-assist-note { display: block; color: var(--settings-muted); font-size: .75rem; font-weight: 400; }
+#game #game-settings :is(.game-settings-section, .game-itinerary) {
+  margin-top: 12px;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--settings-line);
+  border-radius: 0;
+  background: transparent;
+}
+#game #game-settings :is(.game-settings-section h4, .game-itinerary h3) {
+  margin: 0 0 8px;
+  font-size: .875rem;
+  color: var(--settings-ink);
+}
+#game #game-settings .game-instructions {
+  color: var(--settings-muted);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+#game .game-help-line {
+  display: block;
+}
+#game .game-help-line + .game-help-line {
+  margin-top: 8px;
+}
+#game #game-settings .game-options-note,
+#game #game-control-bindings .control-bindings-device,
+#game #game-control-bindings .control-bindings-status {
+  color: var(--settings-muted);
+  font-size: 12px;
+}
+#game #game-settings :is(.game-options-note a, #game-route li.is-current) { color: var(--settings-accent); }
+#game #game-settings #game-route li:not(.is-current), #game #game-settings .game-route-guide { color: var(--settings-muted); }
+#game #game-settings .game-settings-section + .game-options-note { margin-top: 12px; }
+#game #game-settings select,
+#game #game-control-bindings button {
+  min-height: 44px;
+}
+#game #game-settings #game-control-bindings { color: var(--settings-ink); }
+#game #game-settings #game-control-bindings button {
+  border-color: var(--settings-line);
+  background: var(--settings-control);
+  color: var(--settings-ink);
+}
+#game #game-settings #game-control-bindings button:hover { background: var(--settings-active); }
+#game #game-control-bindings .control-bindings-scroll {
+  max-height: 240px;
+  border-color: var(--settings-line);
+}
+#game #game-control-bindings .control-bindings-table :is(th, td) { border-color: var(--settings-line); }
+#game #game-control-bindings .control-bindings-table thead th { background: var(--settings-control); color: var(--settings-muted); }
+#game #game-control-bindings .control-bindings-table { font-size: .75rem; }
+#game #game-control-bindings .control-binding {
+  font-size: .8125rem;
+}
+#game #game-control-bindings .control-binding[aria-pressed="true"] {
+  border-color: var(--settings-accent);
+  background: var(--settings-active);
+  color: var(--settings-ink);
+  box-shadow: inset 0 0 0 1px var(--settings-accent);
+}
+#game :is(button, a, summary, select, input):focus-visible {
+  outline: 3px solid #7257a2;
+  outline-offset: 2px;
+}
+#game :is(#game-weapon-cycle, #game-reserve-shield, #game-attack):focus-visible {
+  outline-color: #ffe396;
+}
+#game .game-combat-hud .combat-tag {
+  color: #fff;
+  background: #21384c;
+}
+#game .game-battle-cue {
+  background: #fff8ed;
+}
+#game .game-battle-cue[data-opening="true"] {
+  background: #f1f8ec;
+}
+#game[data-run-state="ready"] .game-start-hint {
+  color: #312b48;
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#game .game-hint-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  #game .game-hint-touch { display: inline; }
+  #game .game-hint-keyboard { display: none; }
+}
+@media (max-width: 759px) {
+  #game .game-dashboard .game-stage-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
+  }
+  #game .game-dashboard .game-stage-clock {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  #game #game-control-bindings .control-binding {
+    font-size: .75rem;
+  }
+}
+@media (max-width: 479px) {
+  #game .game-mode-chooser label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 370px) {
+  #game #game-settings .game-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) .game-dashboard .game-stage-clock,
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) .game-dashboard #game-stage-name {
+  color: #f3f5fa;
+}
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) :is(.game-sound, .game-settings summary):focus-visible,
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) .game-settings-content :focus-visible {
+  outline-color: #aacdf3;
+}
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) .game-dashboard .game-heading h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) :is(.game-dashboard .game-sound, .game-settings summary) {
+  background: #202d41;
+  border-color: #43516a;
+  color: #f3f6fc;
+}
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) :is(.game-dashboard .game-sound, .game-settings summary):hover,
+#game:is(:fullscreen,[data-mobile-fullscreen="true"]) .game-settings[open] > summary {
+  background: #293d59;
+  border-color: #7592b7;
+}
+
+#game-ready-actions #game-mode-chooser {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+#game-ready-actions #game-mode-chooser :is(label, .game-battle-link, .game-practice-link) {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 4px;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#game-ready-actions #game-mode-chooser input { flex: none; margin: 0; }
+#game-result-actions #game-mode-chooser :is(.game-battle-link, .game-practice-link),
+#game .game-result-battle { display: none; }
+#game:is([data-run-state="over"], [data-run-state="won"], [data-run-state="ballot"], [data-run-state="prison"]) .game-result-battle {
+  display: grid;
+}
+#game:is([data-practice="true"], [data-run-state="prison"]) .game-result-battle {
+  grid-template-columns: minmax(0, 1fr);
+}
+#game:is([data-practice="true"], [data-run-state="prison"]) .game-result-battle .game-practice-link { display: none; }
+@media (min-width: 480px) and (orientation: landscape) and (max-height: 600px) {
+  #game-ready-actions .game-controls { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+}
+@media (min-width: 760px) and (min-height: 601px) {
+  #game-ready-actions .game-controls { grid-template-columns: minmax(0, 365px) minmax(0, 235px); }
+}
+
+#game-practice-actions {
+  flex: none;
+  min-height: 44px;
+  margin-inline-start: 8px;
+  padding: 6px 9px;
+  border: 1px solid #d7daea;
+  border-radius: 9px;
+  background: #f8f9fd;
+  color: #31277c;
+  font-size: .8125rem;
+}
+
+#game .game-practice-dialog {
+  --practice-surface: #f8f9fd;
+  --practice-ink: #20213b;
+  --practice-button: #fff;
+  --practice-border: #d7daea;
+  --practice-hover: #eeedff;
+  --practice-focus: #4338a3;
+  width: min(600px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--practice-border);
+  border-radius: 14px;
+  background: var(--practice-surface);
+  color: var(--practice-ink);
+  box-shadow: 0 12px 36px #111a2850;
+}
+#game .game-practice-dialog::backdrop { background: #111a28b8; }
+#game:is(:fullscreen, [data-mobile-fullscreen="true"]) .game-practice-dialog {
+  --practice-surface: #172335;
+  --practice-ink: #f3f6fc;
+  --practice-button: #202d41;
+  --practice-border: #43516a;
+  --practice-hover: #293d59;
+  --practice-focus: #aacdf3;
+  color-scheme: dark;
+}
+#game:is(:fullscreen, [data-mobile-fullscreen="true"]) #game-practice-actions {
+  background: #202d41;
+  border-color: #43516a;
+  color: #f3f6fc;
+}
+#game .game-practice-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--practice-border);
+  background: var(--practice-surface);
+}
+#game .game-practice-header h3 { margin: 0; font-size: 1.125rem; }
+#game .game-practice-body { padding: 14px; }
+#game .game-practice-body p { margin: 0 0 12px; font-size: .875rem; }
+#game .game-practice-dialog button {
+  min-height: 44px;
+  padding: 8px 10px;
+  color: var(--practice-ink);
+  background: var(--practice-button);
+  border: 1px solid var(--practice-border);
+  border-radius: 8px;
+  font-size: .875rem;
+  line-height: 1.35;
+  touch-action: manipulation;
+}
+#game .game-practice-dialog button:hover { background: var(--practice-hover); }
+#game .game-practice-dialog button:focus-visible { outline-color: var(--practice-focus); }
+#game-exit-practice { margin-bottom: 12px; }
+#game-practice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#game-practice button { text-align: left; }
+@media (max-width: 480px) {
+  #game-practice { grid-template-columns: minmax(0, 1fr); }
+}

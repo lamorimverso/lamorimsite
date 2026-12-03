@@ -2,7 +2,7 @@ import {STAGES,STORY_STAGES,SCENE_DISTANCE} from './runner-route-data.mjs?v=c4fc
 import {bossMechanicFor} from './runner-boss-mechanics.mjs?v=640e2bd41abb';
 import {BOSS_RANKS,bossProfileFor} from './runner-boss-profiles.mjs?v=740e8ab135c4';
 import {bossFlightPose} from './runner-boss-flight.mjs?v=a2f8750919e6';
-import {platformBossPose} from './runner-platform-boss.mjs?v=06f6bd14b28a';
+import {platformBossPose} from './runner-platform-boss.mjs?v=0d85a5116a16';
 // Encontros ficcionais: quatro classes por cenário, sem mudar identidades.
 
 export const STORY_OPENING_DISTANCE=20800;
@@ -72,6 +72,12 @@ export function storyBossAt(index){
 export function optionalStoryBossAt(id){
  const entry=optional.find(row=>row[0]===id);
  return entry?campaignBoss({type:entry[0],name:entry[1],stageIndex:entry[2],role:'optional',distance:3400}):null;
+}
+export function storyPracticeBossAt(id){
+ if(typeof id!=='string')return null;
+ if(id.startsWith('optional-'))return optionalStoryBossAt(id.slice('optional-'.length));
+ const index=encounters.findIndex(({type})=>id===type||id==='campaign-'+type);
+ return storyBossAt(index)||optionalStoryBossAt(id);
 }
 export function nextStoryBossDistance(index){
  const b=encounters[index];return Number.isInteger(index)&&b?STORY_OPENING_DISTANCE+b.stageIndex*SCENE_DISTANCE+b.distance:Infinity;

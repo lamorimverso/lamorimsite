@@ -1,32 +1,32 @@
 import {drawJourneyFinish,drawBossAccent,drawImpactFinish,campaignResultText} from './runner-visual-finish.mjs?v=3ab9249fcffb';
 import {storyBattleCue,storyRewardText} from './runner-story-cue.mjs?v=c7b38ccf12e2';
-import {stageGuideFor} from './runner-stage-director.mjs?v=071886f07909';
+import {stageGuideFor} from './runner-stage-director.mjs?v=66988b8ff9e6';
 import {HURT_BODY_SCALE} from './runner-body.mjs?v=57ec474fca38';
 import {createPresentationDOM,createControlLabelReader} from './runner-presentation-cache.mjs?v=4712d27109dc';
 import {edgeThreatsFor,drawEdgeThreats} from './runner-edge-cues.mjs?v=b4b61c9e89df';
-import {drawTerrain,drawSlideContact} from './runner-terrain-art.mjs?v=d58971ff04da';
-import {TERRAIN,terrainSupportAt} from './runner-terrain.mjs?v=d75123c1af20';
+import {drawTerrain,drawSlideContact} from './runner-terrain-art.mjs?v=3108e6f96826';
+import {TERRAIN,terrainSupportAt} from './runner-terrain.mjs?v=b0dd3b328059';
 import {normalizeControls,keyboardActionFor,mouseActionFor,keyLabel} from './runner-control-map.mjs?v=568387e3f764';
-import {createControlSettings} from './runner-control-settings.mjs?v=25524a717d9e';
+import {createControlSettings} from './runner-control-settings.mjs?v=cb7df33aef24';
 import {createGamepadDriver} from './runner-gamepad.mjs?v=18383546c2cd';
 import {HERO_POWERS,heroPowerFor,cycleHeroPower} from './runner-earned-powers.mjs?v=9c3a03f65c5f';
-import {updateCombatHUD} from './runner-combat-hud.mjs?v=b96950bfabe4';
+import {updateCombatHUD} from './runner-combat-hud.mjs?v=c8de03d1fdb1';
 import {createMovementSoundDirector,movementIsAirborne} from './runner-movement-audio.mjs?v=31522b0ccc1e';
-import {HERO_SHOT_DURATION,DUEL_CHARGE_SECONDS,drawHeroCharge,drawHeroProjectile} from './runner-hero-shot.mjs?v=7aa1e19e9838';
-import {regularEmitterPose,regularEmitterExitPose,regularCastPresentation} from './runner-cast-pose.mjs?v=8f2c5aee1585';
+import {HERO_SHOT_DURATION,DUEL_CHARGE_SECONDS,drawHeroCharge,drawHeroProjectile} from './runner-hero-shot.mjs?v=85d9528e98fb';
+import {regularEmitterPose,regularEmitterExitPose,regularCastPresentation} from './runner-cast-pose.mjs?v=cf4dcecf5558';
 import {createAircraftWarningTracker,createEncounterSoundTracker,createShotSoundTracker} from './runner-shot-events.mjs?v=37fd940420f1';
-import {bossPresentationFor,bossRoleLabel,STORY_OPTIONAL_IDS,optionalStoryBossAt,storyBossAt} from './runner-bosses.mjs?v=f8107568ec3b';
+import {bossPresentationFor,bossRoleLabel,STORY_OPTIONAL_IDS,optionalStoryBossAt,storyBossAt} from './runner-bosses.mjs?v=a359288d2758';
 import {createVoiceDirector} from './runner-voice-director.mjs?v=405b7acd6323';
-import { WORLD, PLAYER, JACARE_RECOVERY_SECONDS, STORY_BOSS_COUNT, STAGES, SCENE_DISTANCE, RAID_FACTS, difficultyAt, characterProgressAt, attackCueFor, isHostileProjectile, ballotDigit, ballotClear, ballotConfirm, createRun, resizeRun, startRun, canContinueRun, continueRun, moveRun, playerX, threatTimeToContact, jumpRun, releaseJumpRun, crouchRun, clearRunInput, advanceRun, routeStageFor, routeStagesFor, routeTransitionFor, scoreFor, stagePlanFor, bossAttackFor,attackRun,setAttackRun,activateReserveShield,bossArenaPose,heroMuzzleFor,campaignRouteDistance,STORY_OPENING_DISTANCE } from "./runner-core.mjs?v=dbed4070bd8d";
+import { WORLD, PLAYER, JACARE_RECOVERY_SECONDS, STORY_BOSS_COUNT, STAGES, SCENE_DISTANCE, RAID_FACTS, difficultyAt, characterProgressAt, attackCueFor, isHostileProjectile, ballotDigit, ballotClear, ballotConfirm, createRun, resizeRun, startRun, canContinueRun, continueRun, moveRun, playerX, threatTimeToContact, jumpRun, releaseJumpRun, crouchRun, clearRunInput, advanceRun, routeStageFor, routeStagesFor, routeTransitionFor, scoreFor, stagePlanFor, bossAttackFor,attackRun,setAttackRun,activateReserveShield,bossArenaPose,heroMuzzleFor,campaignRouteDistance,STORY_OPENING_DISTANCE } from "./runner-core.mjs?v=635b5052e40e";
 import {STORY_STAGE_IDS} from './runner-route-data.mjs?v=c4fcfde513ff';
 import {heroStridePhase,bossStopsAutoRun} from './runner-drawn-motion.mjs?v=0d1971800c55';
-import {campaignAccentFor,drawCampaignCrowd} from './runner-campaign-art.mjs?v=700c55ebad49';
-import {bossCounterWindow} from './runner-bosses.mjs?v=f8107568ec3b';
-import {drawHoverEnemy,drawBossArena} from './runner-boss-art.mjs?v=c0f55e6867c9';
-import { drawHeroShot, drawActor, drawItem, drawThreat, drawProjectile, enemyEmitterPose, loadSprites, drawSpritePortrait, enemyMotionFor, crouchAnimationStep, drawProtection, drawJacare, jacareBlendFor, drawFallingThreat, drawManholeThreat, drawMemeArmy, drawBossOfBosses, drawPhantomCloud, drawComunismoGhostBoss, drawEnemyActor, CORE_SPRITE_SHEET_COUNT } from "./runner-art.mjs?v=dbaac525a595";
+import {campaignAccentFor,drawCampaignCrowd} from './runner-campaign-art.mjs?v=b607bf48f7f7';
+import {bossCounterWindow} from './runner-bosses.mjs?v=a359288d2758';
+import {drawHoverEnemy,drawBossArena} from './runner-boss-art.mjs?v=f9894621010e';
+import { drawHeroShot, drawActor, drawItem, drawThreat, drawProjectile, enemyEmitterPose, loadSprites, drawSpritePortrait, enemyMotionFor, crouchAnimationStep, drawProtection, drawJacare, jacareBlendFor, drawFallingThreat, drawManholeThreat, drawMemeArmy, drawBossOfBosses, drawPhantomCloud, drawComunismoGhostBoss, drawEnemyActor, CORE_SPRITE_SHEET_COUNT } from "./runner-art.mjs?v=09d8f463339d";
 import { createGameAudio } from "./runner-audio.mjs?v=d93419fd0e46";
 import { ARCHIVE_VOICES } from "./runner-voice-data.mjs?v=d5e017561fd6";
-import { drawJourneyScenery, drawRaidAtmosphere, raidMoodFor,createSceneryScroll,advanceSceneryScroll,sampleSceneryDistance } from "./runner-scenery.mjs?v=ce0fa6b0d678";
+import { drawJourneyScenery, drawRaidAtmosphere, raidMoodFor,createSceneryScroll,advanceSceneryScroll,sampleSceneryDistance } from "./runner-scenery.mjs?v=f18cb77b75fc";
 import { createFrameClock,resetFrameClock,advanceFrameClock } from "./runner-clock.mjs?v=81383aa71924";
 
 import {allyById} from './runner-allies.mjs?v=d3b6a81b34b9';
@@ -35,13 +35,14 @@ import {createPressGate,createHeldSources} from './runner-input.mjs?v=bbf7f3e165
 function initRunner() {
   const ui=createPresentationDOM(document),$=ui.get;
   const canvas = $("runner-canvas"), section = $("game");
+  const practiceDialog=$("game-practice-dialog");
   if (!canvas || !section) return;
   // Uma aba pode ter conservado o HTML anterior enquanto os módulos já
   // mudaram. Atualizar a página uma vez evita inicializar sobre IDs antigos.
-  if(!$("game-stage-progress")||!$("game-control-bindings")||!$("game-combat-hud")||!$("game-hero-health")||!$("game-power-charge")||!$("game-weapon-cycle")||!$("game-power-reward")||!$("game-reserve-shield")||!$("game-aid-status")||!$("game-effects")||!$("game-assist")||$("game-options-panel")||!$("game-attack")||!$("game-jacare-progress")||!$("game-jacare-count")||!$("game-jacare-hint")||!$("game-support-retry")||!$("game-settings")||!$("game-fullscreen")||!$("game-fullscreen-note")||!$("game-start-hint")||!$("game-battle-cue")||!$("game-practice")||!$("game-route")||!$("game-result-actions")||!$("game-ready-actions")||!$("game-controls")||!$("game-continue")||!$("game-form-status")||$("game-expand")||!$("game-sound-label")||!$("game-voice-note")||!$("game-captured")||!$("countdown-layout")||$("game-jump")||$("game-progress")){
+  if(!$("game-stage-progress")||!$("game-control-bindings")||!$("game-combat-hud")||!$("game-hero-health")||!$("game-power-charge")||!$("game-weapon-cycle")||!$("game-power-reward")||!$("game-reserve-shield")||!$("game-aid-status")||!$("game-effects")||!$("game-assist")||$("game-options-panel")||!$("game-attack")||!$("game-jacare-progress")||!$("game-jacare-count")||!$("game-jacare-hint")||!$("game-support-retry")||!$("game-settings")||!$("game-fullscreen")||!$("game-fullscreen-note")||!$("game-start-hint")||!$("game-battle-cue")||!practiceDialog||!$("game-practice-actions")||!$("game-practice")||!$("game-exit-practice")||!$("game-route")||!$("game-result-actions")||!$("game-ready-actions")||!$("game-controls")||!$("game-continue")||!$("game-form-status")||$("game-expand")||!$("game-sound-label")||!$("game-voice-note")||!$("game-captured")||!$("countdown-layout")||$("game-jump")||$("game-progress")){
     const url=new URL(location.href);
-    if(url.searchParams.get("ui")!=="20261115-campaign-hierarchy"){
-      url.searchParams.set("ui","20261115-campaign-hierarchy");location.replace(url.href);
+    if(url.searchParams.get("ui")!=="20261129-practice-menu"){
+      url.searchParams.set("ui","20261129-practice-menu");location.replace(url.href);
     }else{
       const button=$("game-start"),note=$("game-loading-note");
       if(button){button.disabled=false;button.textContent="Recarregar jogo";button.addEventListener("click",()=>location.reload(),{once:true});}
@@ -77,7 +78,8 @@ function initRunner() {
   $("game-crouch-mode").value=preferences.crouchMode;
   $("game-effects").value=preferences.effects;
   $("game-assist").checked=preferences.assisted;
-  const controlsOpen=()=>$("game-settings").open;
+  const practiceOpeners=section.querySelectorAll("[data-practice-open]");
+  const controlsOpen=()=>$("game-settings").open||practiceDialog.open;
   const isFireKey=code=>keyboardActionFor(preferences.controls,code)==='fire';
   const readControlLabels=createControlLabelReader();
   const controlLabels=()=>readControlLabels(preferences.controls);
@@ -152,7 +154,7 @@ function initRunner() {
     }
     for(const [i,stop] of [...route.children].entries()){
       stop.classList.toggle('is-current',i===active.index);
-      stop.classList.toggle('is-done',i<active.index);
+      stop.classList.toggle('is-done',!run.practice&&i<active.index);
       if(i===active.index)stop.setAttribute('aria-current','step');else stop.removeAttribute('aria-current');
     }
   }
@@ -194,20 +196,21 @@ function initRunner() {
     ui.style("game-passport-progress",'width',run.passports%100+"%");
     const lap=Math.floor(campaignRouteDistance(run)/(SCENE_DISTANCE*stages.length))+1;
 
-    ui.text("game-phase","Cenário "+(stage.index+1)+" de "+stages.length+" · "+(run.mode==="story"?"História "+Math.min(run.bossesDefeated,STORY_BOSS_COUNT)+"/"+STORY_BOSS_COUNT:"Volta "+lap));
+    ui.text("game-phase",run.practice?"Treino · "+run.practice.name:"Cenário "+(stage.index+1)+" de "+stages.length+" · "+(run.mode==="story"?"História "+Math.min(run.bossesDefeated,STORY_BOSS_COUNT)+"/"+STORY_BOSS_COUNT:"Volta "+lap));
     ui.text("game-stage-name",stage.name);
     const cast=characterProgressAt(run);
-    ui.text("game-difficulty","Risco "+difficulty.level+" · "+cast.available+"/"+cast.total+" rivais");
+    ui.text("game-difficulty",run.practice?"Treino · "+bossRoleLabel(run.practice):"Risco "+difficulty.level+" · "+cast.available+"/"+cast.total+" rivais");
     ui.data(section,'playerForm',run.player.isJacare?'jacare':run.player.hp===1?'hurt':'normal');
     const stagePlan=stagePlanFor(run),stagePercent=Math.round(stagePlan.progress*100);
-    ui.text("game-stage-time",run.mode==="story"?stagePlan.label:run.boss?run.boss.remaining+" ataques para escapar do chefão":run.raid?stagePlan.label:campaignPhases[stage.index]);
-    ui.prop("game-stage-time",'title',stagePlan.goal);ui.attr("game-stage-time",'aria-label',stagePlan.label+'. '+stagePlan.goal);
+    ui.text("game-stage-time",run.practice?(run.status==='won'?'Treino concluído':run.practice.traversal?'Supere a travessia':'Vença o chefão'):run.mode==="story"?stagePlan.label:run.boss?run.boss.remaining+" ataques para escapar do chefão":run.raid?stagePlan.label:campaignPhases[stage.index]);
+    ui.prop("game-stage-time",'title',run.practice?"Treino separado de "+run.practice.name:stagePlan.goal);ui.attr("game-stage-time",'aria-label',run.practice?"Treino de "+run.practice.name+". "+(run.practice.traversal?"Supere a travessia.":"Vença o chefão."):stagePlan.label+'. '+stagePlan.goal);
     ui.data(section,'stageSection',stagePlan.section);
     ui.attr('game-stage-progress','aria-valuenow',stagePercent);ui.attr('game-stage-progress','aria-valuetext',stagePercent+'% · '+stage.name+'. '+stagePlan.goal);
     ui.style('game-stage-progress','--stage-fill',stagePercent+'%');
+    ui.prop('game-stage-progress','hidden',!!run.practice);
     ui.text("game-best",best.toLocaleString("pt-BR"));
     ui.text("game-time",pad(Math.floor(run.elapsed/60))+":"+pad(Math.floor(run.elapsed%60)));
-    ui.data(section,'runState',run.status);ui.data(section,'runMode',run.mode);
+    ui.data(section,'runState',run.status);ui.data(section,'runMode',run.mode);ui.data(section,'practice',String(!!run.practice));
     ui.data(section,'reducedMotion',String(prefersReducedMotion()));
     if(lastPageMotion!==prefersReducedMotion()){
       lastPageMotion=prefersReducedMotion();
@@ -327,8 +330,11 @@ function initRunner() {
       lastRaidKey="";
     }
     ui.prop("game-start",'disabled',!spritesReady&&!spritesFailed);
+    for(const button of practiceOpeners)ui.prop(button,'disabled',!spritesReady);
     for(const button of $("game-practice").children)ui.prop(button,'disabled',!spritesReady);
-    ui.text("game-start",!spritesReady?(spritesFailed?"Tentar carregar desenhos":"Carregando desenhos · "+loadedSprites+"/"+CORE_SPRITE_SHEET_COUNT):run.status==="ready"?"Começar corrida":run.status==="won"?"Jogar novamente":run.status==="over"?"Tentar de novo":"Recomeçar corrida");
+    ui.text("game-start",!spritesReady?(spritesFailed?"Tentar carregar desenhos":"Carregando desenhos · "+loadedSprites+"/"+CORE_SPRITE_SHEET_COUNT):run.practice?"Repetir treino":run.status==="ready"?"Começar corrida":run.status==="won"?"Jogar novamente":run.status==="over"?"Tentar de novo":"Recomeçar corrida");
+    ui.prop('game-exit-practice','hidden',!run.practice);
+    ui.prop('game-practice-actions','hidden',!run.practice);
     ui.prop("game-loading-note",'hidden',spritesReady);
     $("game-loading-note").classList.toggle("sr-only",!spritesFailed);
     ui.prop("game-support-status",'hidden',!supportFailed);
@@ -358,8 +364,8 @@ function initRunner() {
     }
     ui.prop("game-start-hint",'hidden',run.status!=="ready");
     if(run.status==="won"){
-      ui.text("game-overlay-title",run.practice?"Desafio concluído!":"História concluída!");
-      ui.text("game-overlay-copy",run.practice?"Você superou o desafio de "+run.practice.name+".":campaignResultText(run,score));
+      ui.text("game-overlay-title",run.practice?"Treino concluído!":"História concluída!");
+      ui.text("game-overlay-copy",run.practice?"Você superou "+run.practice.name+". Repita o treino ou troque de chefão.":campaignResultText(run,score));
       ui.text("game-overlay-badge","Vitória fictícia");
       if(lastStatus!=="won")section.dispatchEvent(new Event("runner:won"));
     }
@@ -370,7 +376,7 @@ function initRunner() {
       if(lastStatus!=="over")section.dispatchEvent(new Event("runner:over"));
     }
     if(renderedRoute!==stages||lastStatus!==run.status||lastStage!==stage.index||lastCollected!==run.collected||lastPower!==power||lastLives!==run.lives||lastEvents!==run.events){
-      let message=run.status==="ready"?"Tudo pronto. A corrida começa quando você quiser.":run.status==="ballot"?"Etapa final: digite dois números na urna fictícia.":run.status==="prison"?"Flávio foi preso. A campanha vai recomeçar.":run.status==="won"?(run.practice?"Desafio opcional concluído.":"História concluída. Todas as "+STORY_BOSS_COUNT+" etapas foram superadas."):run.status==="over"?outcomeTitle+" "+outcomeHint+" "+score+" metros percorridos. Toque em Tentar de novo.":stage.name+" · pule ou abaixe conforme o perigo.";
+      let message=run.status==="ready"?"Tudo pronto. A corrida começa quando você quiser.":run.status==="ballot"?"Etapa final: digite dois números na urna fictícia.":run.status==="prison"?"Flávio foi preso. A campanha vai recomeçar.":run.status==="won"?(run.practice?"Treino concluído.":"História concluída. Todas as "+STORY_BOSS_COUNT+" etapas foram superadas."):run.status==="over"?outcomeTitle+" "+outcomeHint+" "+score+" metros percorridos. Toque em "+(run.practice?"Repetir treino":"Tentar de novo")+".":stage.name+" · pule ou abaixe conforme o perigo.";
       if(run.status==="running"){
         if(run.events>lastEvents)message=run.event;
         else if(lastCollected!==run.collected)message="Passaporte coletado. Faltam "+(100-run.passports%100)+" para uma continuação.";
@@ -384,13 +390,13 @@ function initRunner() {
   }
 
   function schedule() {
-    if (!frameId && run.status === "running" && !document.hidden && windowFocused && inView && !$("game-settings").open) frameId = requestAnimationFrame(frame);
+    if (!frameId && run.status === "running" && !document.hidden && windowFocused && inView && !controlsOpen()) frameId = requestAnimationFrame(frame);
   }
   // Configuração, aba oculta e perda de foco suspendem a simulação e os comandos mantidos.
   function syncActivity() {
     cancelAnimationFrame(frameId);frameId=0;
     resetFrameClock(frameClock,performance.now());previousSceneryDistance=run.distance;
-    if(document.hidden||!windowFocused||!inView||$("game-settings").open||run.status!=="running"){
+    if(document.hidden||!windowFocused||!inView||controlsOpen()||run.status!=="running"){
       audio.stop();lastRaidKey="";clearControls();
     }
     schedule();
@@ -406,7 +412,7 @@ function initRunner() {
   function playPlayerImpact(){if(!audio.enemyImpact(run.lastHit?.actor,run.lastHit?.type))audio.effect('hit');}
   function frame(now) {
     frameId=0;if(run.status!=="running")return;
-    if($("game-settings").open){resetFrameClock(frameClock,now);return;}
+    if(controlsOpen()){resetFrameClock(frameClock,now);return;}
     gamepadDriver?.poll();
     const timing=advanceFrameClock(frameClock,now);
     const before={hp:run.player.hp,hit:run.lastHit,collected:run.collected,boss:run.boss?.type,jacare:run.player.isJacare,
@@ -483,6 +489,8 @@ function initRunner() {
     run=createRun({assisted:preferences.assisted,mode:practiceId?"story":selectedMode(),practiceId,manualStory:false});run.supportAvailable=supportReady;run.viewportWidth=virtualWidth;startRun(run);encounterSounds.reset(run);movementSounds.reset(run);landingUntil=0;crouchPose=slidePose=slideTravel=0;lastPoseElapsed=0;
     if(!supportReady)prepareSupport();
     $("game-settings").open=false;
+    if(practiceDialog.open)practiceDialog.close();
+    if(practiceId)canvas.scrollIntoView({block:'nearest'});
     crouchPose=slidePose=slideTravel=0;
     lastCollected=0;lastPower="";lastStatus="";lastEvents=0;lastLives=1;
     resetFrameClock(frameClock,performance.now());
@@ -511,7 +519,7 @@ function initRunner() {
   function jump(source){
     if(controlsOpen())return;
     resumeFromGesture();
-    if(["ready","over"].includes(run.status))begin();
+    if(["ready","over"].includes(run.status))restart();
     if(typeof source==='string')jumpSources.set(source,true);
     // O salto nunca acelera a transformação: apenas o relógio recupera o jacaré.
     if(jumpRun(run)){movementSounds.update(run);draw();}
@@ -547,16 +555,29 @@ function initRunner() {
     if(controlsOpen()){moveRun(run,0);return;}
     const actions=[...moveKeys].map(code=>keyboardActionFor(preferences.controls,code)).concat([...mouseHeld.values()]);
     const right=actions.includes('right')||gamepadHeld.has('right'),left=actions.includes('left')||gamepadHeld.has('left');
-    const pointer=[...trackPointers.values()].filter(p=>p.action==="move").at(-1);
+    const pointer=[...trackPointers.values()].filter(p=>p.action==="move"||p.action==="crouch"&&p.direction).at(-1);
     moveRun(run,Number(right)-Number(left)||(pointer?.direction||0));
   }
-  $("game-start").addEventListener("click",()=>begin());
+  function restart(){begin(run.practice?.id);}
+  $("game-start").addEventListener("click",restart);
+  $("game-exit-practice").addEventListener('click',()=>begin());
+  for(const button of practiceOpeners){
+    button.addEventListener('click',()=>{
+      $("game-settings").open=false;
+      practiceDialog.showModal();
+      syncActivity();updateUI();draw();
+    });
+  }
+  practiceDialog.addEventListener('close',()=>{
+    if(run.status==='running')canvas.focus({preventScroll:true});
+    syncActivity();updateUI();draw();
+  });
   $("game-mode-chooser").addEventListener("change",()=>{if(run.status==="ready"){run.mode=selectedMode();run.manualStory=false;updateUI();draw();}});
-  for(const id of STORY_OPTIONAL_IDS){
-    const b=optionalStoryBossAt(id),button=document.createElement('button');
+  for(const b of [...campaignRows,...STORY_OPTIONAL_IDS.map(optionalStoryBossAt)]){
+    const button=document.createElement('button');
     if(!b)continue;
-    button.type='button';button.disabled=!spritesReady;button.textContent=b.name+' · '+routeStagesFor({mode:'story'})[b.stageIndex].name;
-    button.addEventListener('click',()=>begin(id));$("game-practice").append(button);
+    button.type='button';button.disabled=!spritesReady;button.dataset.practiceId=b.type;button.textContent=b.name+' · '+bossRoleLabel(b)+' · '+routeStagesFor({mode:'story'})[b.stageIndex].name;
+    button.addEventListener('click',()=>begin(b.id));$("game-practice").append(button);
   }
   function confirmBallot(){
     const outcome=ballotConfirm(run);
@@ -601,7 +622,7 @@ function initRunner() {
     if(action==='jump'){mouseHeld.set(event.button,action);jump(source);}
     else if(action==='power')switchWeapon();
     else if(action==='shield')useReserveShield();
-    else if(action==='start'){if(['ready','over','won'].includes(run.status))begin();}
+    else if(action==='start'){if(['ready','over','won'].includes(run.status))restart();}
     else if(run.status==='running'){
       mouseHeld.set(event.button,action);
       if(action==='fire')fire(source,true);
@@ -628,28 +649,36 @@ function initRunner() {
     lastPointerAt=performance.now();
     event.preventDefault();resumeFromGesture();canvas.focus({preventScroll:true});
     if(event.pointerType!=="touch"||run.status!=="running"){jump();return;}
-    if(event.isPrimary===false&&run.boss&&!run.boss.traversal){
+    const primaryPointer=[...trackPointers.values()].find(pointer=>pointer.primary);
+    const stationaryRouteTouch=!run.boss&&!run.player.crouchHeld&&primaryPointer?.action==='pending';
+    if(event.isPrimary===false&&!run.boss?.traversal&&(run.boss||stationaryRouteTouch)){
+      // Resting the first finger supports fire; releasing it must not also jump.
+      if(stationaryRouteTouch)primaryPointer.usedForFire=true;
       const source='touch-fire:'+event.pointerId;
       trackPointers.set(event.pointerId,{action:'fire'});
       fire(source,true);
       try{canvas.setPointerCapture?.(event.pointerId);}catch{}
       return;
     }
-    const pointer={x:event.clientX,y:event.clientY,action:"pending"};
+    const pointer={x:event.clientX,y:event.clientY,primary:event.isPrimary!==false,action:"pending"};
     if(run.player.crouchHeld&&(preferences.crouchMode==="hold"||trackPointers.size>0)){pointer.action="jump";jump('touch:'+event.pointerId);}
     trackPointers.set(event.pointerId,pointer);
     try{canvas.setPointerCapture?.(event.pointerId);}catch{/* Eventos assistivos podem não ter contato nativo. */}
   },{passive:false});
   canvas.addEventListener("pointermove",event=>{
-    const pointer=trackPointers.get(event.pointerId);if(!pointer||!["pending","move"].includes(pointer.action))return;
+    const pointer=trackPointers.get(event.pointerId);if(!pointer||!["pending","move","crouch"].includes(pointer.action))return;
     const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
     if(pointer.action==="move"){event.preventDefault();pointer.direction=Math.abs(dx)<8?0:Math.sign(dx);updateMovement();return;}
+    if(pointer.action==="crouch"){
+      event.preventDefault();pointer.direction=Math.abs(dx)<(pointer.direction?8:22)?0:Math.sign(dx);updateMovement();return;
+    }
     if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;
     event.preventDefault();
     if(Math.abs(dx)>Math.abs(dy)){pointer.action="move";pointer.direction=Math.sign(dx);updateMovement();return;}
     if(dy<0){pointer.action="jump";jump('touch:'+event.pointerId);}
     else{
-      pointer.action="crouch";
+      pointer.action="crouch";pointer.direction=Math.abs(dx)>=22?Math.sign(dx):0;
+      updateMovement();
       if(preferences.crouchMode==="toggle")crouchSources.toggle("touch-toggle");
       else crouchSources.set("touch:"+event.pointerId,true);
       crouch(crouchSources.active);
@@ -659,10 +688,10 @@ function initRunner() {
     const pointer=trackPointers.get(event.pointerId);if(!pointer)return;
     lastPointerAt=performance.now();
     trackPointers.delete(event.pointerId);
-    if(pointer.action==="move")updateMovement();
+    if(pointer.action==="move"||pointer.action==="crouch")updateMovement();
     if(pointer.action==="jump")releaseJump('touch:'+event.pointerId);
     if(pointer.action==="fire")fire('touch-fire:'+event.pointerId,false);
-    if(pointer.action==="pending"&&event.type==="pointerup")jump();
+    if(pointer.action==="pending"&&!pointer.usedForFire&&event.type==="pointerup")jump();
     if(pointer.action==="crouch"&&preferences.crouchMode==="hold"){crouchSources.set("touch:"+event.pointerId,false);crouch(crouchSources.active);}
   }
   canvas.addEventListener("pointerup",releaseTrackPointer);
@@ -697,7 +726,7 @@ function initRunner() {
     } else if(action==='crouch') {
       event.preventDefault();
       crouchSources.set("key:"+event.code,true);crouch(crouchSources.active);
-    }else if(action==='start'&&!event.repeat&&['ready','over','won'].includes(run.status)){event.preventDefault();begin();}
+    }else if(action==='start'&&!event.repeat&&['ready','over','won'].includes(run.status)){event.preventDefault();restart();}
   });
   document.addEventListener("keyup",event=>{
     if(isFireKey(event.code))fire('key:'+event.code,false);
@@ -723,6 +752,7 @@ function initRunner() {
   // where Safari may still reject fullscreen for non-video elements.
   const fullscreenButton=$('game-fullscreen');
   const fullscreenNote=$('game-fullscreen-note');
+  const gameViewport=canvas.closest('.game-viewport');
   let fallbackFullscreen=false;
   const fullscreenActive=()=>document.fullscreenElement===section||fallbackFullscreen;
   function reflectFullscreen(){
@@ -730,11 +760,11 @@ function initRunner() {
     document.body.classList.toggle('runner-fullscreen-fallback',fallbackFullscreen);
     const active=fullscreenActive();
     fullscreenButton.setAttribute('aria-pressed',String(active));
-    fullscreenButton.textContent=active?'⛶ Sair da tela cheia':'⛶ Jogar em tela cheia';
+    fullscreenButton.textContent=active?'Sair da tela cheia':'Tela cheia';
+    fullscreenNote.hidden=!fallbackFullscreen;
     fullscreenNote.textContent=fallbackFullscreen
-      ?'O navegador não permite tela cheia nativa. A pista ocupa a área disponível; barras do navegador podem permanecer. Use esta opção para sair.'
-      :active?'Tela cheia ativa. Abra a engrenagem e escolha Sair da tela cheia para voltar.'
-        :'Sem botões direcionais: toque para pular, deslize para desviar ou abaixar; nos chefes, toque com um segundo dedo para atirar.';
+      ?'A pista ocupa a área disponível. As barras do navegador podem permanecer.'
+      :'';
   }
   async function toggleFullscreen(){
     if(document.fullscreenElement===section){
@@ -758,11 +788,17 @@ function initRunner() {
   });
   reflectFullscreen();
   function resize() {
+    // Use the available width to choose the virtual field before CSS fits the
+    // surface to the height. The HUD and the bitmap then use the same edges.
+    const availableWidth=fullscreenActive()?gameViewport.getBoundingClientRect().width:canvas.getBoundingClientRect().width;
+    if(!availableWidth)return;
+    const nextWidth=Math.min(900,Math.max(480,Math.round(availableWidth*1.15)));
+    gameViewport.style.setProperty('--game-track-ratio',nextWidth/WORLD.height);
     const width = canvas.getBoundingClientRect().width;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (!width || (width === measuredWidth && dpr === measuredDpr)) return;
+    if (!width || (width === measuredWidth && dpr === measuredDpr && virtualWidth === nextWidth)) return;
     measuredWidth = width; measuredDpr = dpr;
-    virtualWidth = Math.min(900, Math.max(480, Math.round(width * 1.15)));
+    virtualWidth = nextWidth;
     resizeRun(run,virtualWidth);
     canvas.style.aspectRatio = `${virtualWidth} / ${WORLD.height}`;
     canvas.width = Math.round(width * dpr);
@@ -809,7 +845,7 @@ function initRunner() {
       const tip=!counter?.label&&cue?.counterHint;
       ctx.save();ctx.font="750 13px system-ui";ctx.textAlign="center";
       const w=Math.min(246,Math.max(ctx.measureText(hint).width,tip?ctx.measureText(tip).width:0)+18),y=Math.max(86,bossY-115);
-      const x=Math.max(w/2+18,Math.min(virtualWidth-w/2-76,bossX));
+      const x=Math.max(w/2+18,Math.min(virtualWidth-w/2-76,bossX-78-w/2));
       ctx.fillStyle=counter?.label?"#265044ee":"#572f42ee";ctx.beginPath();ctx.roundRect(x-w/2,y-12,w,tip?34:20,5);ctx.fill();
       ctx.fillStyle="#fff";ctx.fillText(hint,x,y+2,w-12);
       if(tip){ctx.font="600 12px system-ui";ctx.fillText(tip,x,y+16,w-12);}
@@ -819,7 +855,7 @@ function initRunner() {
   function character(){
     const airborne=movementIsAirborne(run.player),reduced=prefersReducedMotion();
     const active=run.status==="running",decorative=active&&!reduced;
-    const facing=run.allyShieldFor>0?1:run.manualStory?(run.player.shotFacing<0?-1:1):run.player.moveHeld<0?-1:1;
+    const facing=run.player.sliding&&run.player.moveHeld?Math.sign(run.player.moveHeld):run.allyShieldFor>0?1:run.manualStory?(run.player.shotFacing<0?-1:1):run.player.moveHeld<0?-1:1;
     // A corrida volta a usar sua passada ilustrada original. As duas ações
     // baixas selecionam quadros de sequências próprias, no mesmo apoio.
     const phase=run.manualStory&&!bossStopsAutoRun(run)?Math.max(0,run.player.manualTravel||0)/18:heroStridePhase(run);
@@ -850,7 +886,7 @@ function initRunner() {
       ctx.save();ctx.globalAlpha*=.45*fading;ctx.strokeStyle="#536e76";ctx.lineWidth=1.1;
       ctx.beginPath();ctx.ellipse(playerX(run)+17,feet+1,13+11*(1-fading),2.7,0,0,Math.PI*2);ctx.stroke();ctx.restore();
     }
-    if(sliding)drawSlideContact(ctx,{x:playerX(run)+17,y:feet,age:run.elapsed,reducedMotion:reduced});
+    if(sliding)drawSlideContact(ctx,{x:playerX(run)+17,y:feet,age:run.elapsed,reducedMotion:reduced,direction:run.player.moveHeld});
     const protection={x:playerX(run)+17,y:feet,crouching:crouchTarget||run.player.isJacare,remaining:run.shieldFor};
     ctx.save();
     if(!shooting&&decorative&&runningStride){
@@ -873,7 +909,7 @@ function initRunner() {
         if(scale!==1){ctx.save();ctx.translate(pivot,feet);ctx.scale(scale,scale);ctx.translate(-pivot,-feet);}
         drawHeroShot(ctx,{x:pivot,y:feet,phase,age:HERO_SHOT_DURATION-run.player.attackFor,crouching:crouchTarget,crouchPose,sliding,slidePose,slidePhase,airborne,falling:run.player.velocity<0,reducedMotion:reduced,facing:run.player.shotFacing||1,alpha});
         if(scale!==1)ctx.restore();
-      }else drawActor(ctx,{type:"flavio",x:pivot,y:feet,scale:.95*scale,phase,standing:(bossStopsAutoRun(run)||run.manualStory)&&!run.player.moveHeld,airborne,facing,
+      }else drawActor(ctx,{type:"flavio",x:pivot,y:feet,scale:.95*scale,phase,idleTime:run.elapsed,standing:(bossStopsAutoRun(run)||run.manualStory)&&!run.player.moveHeld,airborne,facing,
         falling:run.player.velocity<0,reducedMotion:reduced,landing:crouchTarget,crouchPose,sliding,slidePose,slidePhase,hurt:run.status==="over",alpha});
       if(run.player.restoreFlashFor>0&&!prefersReducedMotion()){
         ctx.save();ctx.globalAlpha=Math.min(.55,run.player.restoreFlashFor/.48*.55);
@@ -956,9 +992,10 @@ function initRunner() {
       drawActor(ctx,{type:"ze-gotinha",x:item.x,y:WORLD.ground,scale:.72,phase:run.elapsed*10});return;
     }
     const phase=run.status==="running"?run.elapsed*6:0;
-    const bob=prefersReducedMotion()?0:Math.sin(phase+item.x*.017)*1.3;
-    const pulse=prefersReducedMotion()?1:1+.035*Math.sin(phase+item.x*.012);
-    drawItem(ctx,{type:item.type,x:item.x,y:WORLD.ground-item.y+bob,scale:(item.type==="shield"?.86:.8)*pulse});
+    const reducedMotion=prefersReducedMotion();
+    const bob=reducedMotion?0:Math.sin(phase+item.x*.017)*1.3;
+    const pulse=reducedMotion?1:1+.035*Math.sin(phase+item.x*.012);
+    drawItem(ctx,{type:item.type,x:item.x,y:WORLD.ground-item.y+bob,scale:(item.type==="shield"?.86:.8)*pulse,phase,reducedMotion});
   }
   function draw(visualDistance=run.distance) {
     ctx.setTransform(canvas.width/virtualWidth,0,0,canvas.height/WORLD.height,0,0);
@@ -971,8 +1008,11 @@ function initRunner() {
     const scrollRegions=advanceSceneryScroll(sceneryScroll,{distance:run.distance,stageId,transition});
     lastPaintedSceneryDistance=sampleSceneryDistance(visualDistance,run.distance,0,lastPaintedSceneryDistance);
     const reducedMotion=prefersReducedMotion();
-    drawJourneyScenery(ctx,{cameraLift,scrollRegions,flight:run.terrain?.active?.flight,routeDistance:run.routeDistance,campaignStages:run.mode==='story'?STORY_STAGE_IDS:undefined,openingDistance:run.mode==="story"?STORY_OPENING_DISTANCE:0,distance:lastPaintedSceneryDistance,width:virtualWidth,reducedMotion,quiet:run.aid?.kind==="quiet"?Math.max(0,Math.min(1,(6-run.aid.remaining)/.35,run.aid.remaining/.35)):0});
-    drawJourneyFinish(ctx,{width:virtualWidth,ground:WORLD.ground,distance:lastPaintedSceneryDistance,stageId,transition,flight:!!run.terrain?.active?.flight,reducedMotion});
+    // Automatic reduced effects must not freeze the landscape during travel.
+    // The explicit reduced option remains available for a stationary background.
+    const scrollWorld=preferences.effects!=="reduce";
+    drawJourneyScenery(ctx,{cameraLift,scrollRegions,scrollWorld,flight:run.terrain?.active?.flight,routeDistance:run.routeDistance,campaignStages:run.mode==='story'?STORY_STAGE_IDS:undefined,openingDistance:run.mode==="story"?STORY_OPENING_DISTANCE:0,distance:lastPaintedSceneryDistance,width:virtualWidth,reducedMotion,quiet:run.aid?.kind==="quiet"?Math.max(0,Math.min(1,(6-run.aid.remaining)/.35,run.aid.remaining/.35)):0});
+    drawJourneyFinish(ctx,{width:virtualWidth,ground:WORLD.ground,distance:lastPaintedSceneryDistance,stageId,transition,flight:!!run.terrain?.active?.flight,reducedMotion:!scrollWorld});
     drawRaidAtmosphere(ctx,{strength:raidMoodFor(run.raid),width:virtualWidth,distance:lastPaintedSceneryDistance,reducedMotion});
     drawTerrain(ctx,{terrain:run.terrain,ground:WORLD.ground,width:virtualWidth});
     if(run.boss?.combat)drawBossArena(ctx,{width:virtualWidth,ground:WORLD.ground,state:run.boss});
@@ -988,7 +1028,14 @@ function initRunner() {
     }
     for(const item of run.pickups)pickup(item);
     for(const item of run.obstacles){ctx.save();if(item.returning&&!item.reflected)ctx.globalAlpha*=.4;obstacle(item);ctx.restore();}
-    for(const shot of run.heroShots||[])drawHeroProjectile(ctx,shot,WORLD.ground,{reducedMotion:prefersReducedMotion()});
+    for(const shot of run.heroShots||[]){
+      if(shot.impactRadius>0){
+        const radius=(shot.radius||0)+shot.impactRadius;
+        ctx.save();ctx.strokeStyle='#f5d88c';ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(shot.x,WORLD.ground-shot.y,radius,0,Math.PI*2);ctx.stroke();ctx.restore();
+      }
+      drawHeroProjectile(ctx,shot,WORLD.ground,{reducedMotion:prefersReducedMotion()});
+    }
     character();
     if(run.clearedAt)drawImpactFinish(ctx,{x:run.clearedAt.x,y:WORLD.ground-15,remaining:run.clearedAt.remaining,reducedMotion:prefersReducedMotion()});
     ctx.restore();
@@ -1019,11 +1066,11 @@ function initRunner() {
     else if(action==='jump'){if(active)jump('gamepad');else releaseJump('gamepad');}
     else if(active&&action==='power')switchWeapon();
     else if(active&&action==='shield')useReserveShield();
-    else if(active&&action==='start'&&['ready','over','won'].includes(run.status))begin();
+    else if(active&&action==='start'&&['ready','over','won'].includes(run.status))restart();
   }
   controlSettings=createControlSettings({root:$('game-control-bindings'),controls:preferences.controls,onChange:applyControls,onCaptureChange:()=>clearControls()});
   gamepadDriver=createGamepadDriver({getControls:()=>run.status==='ballot'?ballotControls:preferences.controls,
-    canPlay:()=>spritesReady&&!document.hidden&&windowFocused&&(run.status==='ballot'?(()=>{const r=$('game-ballot').getBoundingClientRect();return r.height>0&&r.bottom>0&&r.top<innerHeight;})():inView)&&!$('game-settings').open&&!controlSettings.capturing,
+    canPlay:()=>spritesReady&&!document.hidden&&windowFocused&&(run.status==='ballot'?(()=>{const r=$('game-ballot').getBoundingClientRect();return r.height>0&&r.bottom>0&&r.top<innerHeight;})():inView)&&!controlsOpen()&&!controlSettings.capturing,
     onAction:padAction,onDevice:state=>controlSettings.setDevice(state),onCapture:pads=>controlSettings.pollCapture(pads)});
   $('game-settings').addEventListener('toggle',()=>{syncActivity();updateUI();draw();});
   const pollControllerOutsideGame=()=>{if(run.status!=='running'||$('game-settings').open)gamepadDriver.poll();};

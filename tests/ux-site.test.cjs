@@ -107,6 +107,93 @@ async function begin(page){
  await page.evaluate(()=>{if(globalThis.__testRun)__testRun.nextObstacle=1000;});
 }
 
+for(const width of [390,900])test(`treino direto seleciona, repete e encerra encontros sem alterar o recorde: ${width}px`,async()=>{
+ const mobile=width===390;
+ const {context,page,errors}=await open({instrument:true,viewport:{width,height:mobile?844:720},hasTouch:mobile,isMobile:mobile,
+  init:()=>localStorage.setItem('tanahoraflavio.runner.best.metres.v2','321')});
+ try{
+  await page.waitForFunction(()=>document.getElementById('game-start').disabled===false,null,{timeout:12000});
+  await page.locator('#game-settings summary').click();
+  assert.equal(await page.locator('#game-settings #game-practice').count(),0);
+  await page.locator('#game-settings summary').click();
+  const entry=page.locator('#game-mode-chooser').getByRole('button',{name:'Treinar chefões',exact:true});
+  if(mobile)await entry.tap();else await entry.press('Enter');
+  const practice=page.getByRole('dialog',{name:'Treinar chefões'});
+  await practice.waitFor();
+  await page.keyboard.press('Escape');
+  await practice.waitFor({state:'hidden'});
+  assert.ok(await entry.evaluate(button=>document.activeElement===button),'closing returns focus to the menu');
+  if(mobile)await entry.tap();else await entry.press('Enter');
+  assert.equal(await page.locator('#game-practice button').count(),22,'all mandatory and optional encounters are selectable');
+  const ids=await page.locator('#game-practice button').evaluateAll(buttons=>buttons.map(button=>button.dataset.practiceId));
+  assert.equal(new Set(ids).size,22);
+  for(const id of ['ana-elisa','povo','lula','jones'])assert.ok(ids.includes(id),id+' is available');
+  await page.locator('[data-practice-id="lula"]').click();
+  await practice.waitFor({state:'hidden'});
+  await page.waitForFunction(()=>__testRun.boss?.type==='lula'&&__testRun.boss.phase!=='intro');
+  assert.equal(await page.locator('#game-settings').evaluate(node=>node.open),false);
+  assert.equal(await page.evaluate(()=>__testRun.practice.role),'final-boss');
+  assert.match(await page.locator('#game-phase').textContent(),/Treino/);
+  assert.equal(await page.locator('#game-stage-progress').isVisible(),false,'practice does not display campaign progress');
+  assert.equal(await page.locator('#game-route .is-done').count(),0,'practice does not mark earlier maps completed');
+  const track=page.locator('#runner-canvas');
+  await track.focus();
+  if(mobile){
+   await track.dispatchEvent('pointerdown',{button:0,pointerId:801,pointerType:'touch',isPrimary:true,clientX:110,clientY:110});
+   await track.dispatchEvent('pointerdown',{button:0,pointerId:802,pointerType:'touch',isPrimary:false,clientX:170,clientY:110});
+  }else await page.keyboard.down('j');
+  await page.waitForFunction(()=>__testRun.shotsFired>0);
+  if(mobile){
+   await track.dispatchEvent('pointerup',{pointerId:802,pointerType:'touch'});
+   await track.dispatchEvent('pointercancel',{pointerId:801,pointerType:'touch'});
+  }else await page.keyboard.up('j');
+  assert.equal(await page.evaluate(()=>__testRun.player.attackHeld),false);
+  await page.evaluate(()=>{__testRun.boss.hp=0;});
+  await page.waitForFunction(()=>__testRun.status==='won');
+  assert.equal(await page.locator('#game-ballot').isVisible(),false,'the training final never opens the campaign ballot');
+  assert.match(await page.locator('#game-overlay-title').textContent(),/Treino concluído/);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('tanahoraflavio.runner.best.metres.v2')),'321');
+  await page.getByRole('button',{name:'Repetir treino',exact:true}).click();
+  await page.waitForFunction(()=>__testRun.status==='running'&&__testRun.boss?.type==='lula');
+  await page.evaluate(()=>{
+   const r=__testRun;r.player.hp=1;r.player.y=0;r.shieldFor=r.graceFor=0;
+   r.obstacles=[{type:'barrier',action:'jump',x:r.player.x,width:48,height:80,speed:0}];
+  });
+  await page.waitForFunction(()=>__testRun.status==='over');
+  assert.match(await page.locator('#game-status').textContent(),/Toque em Repetir treino\./);
+  await page.getByRole('button',{name:'Repetir treino',exact:true}).click();
+  await page.waitForFunction(()=>__testRun.status==='running'&&__testRun.boss?.type==='lula');
+  const trainingMenu=page.getByRole('button',{name:'Treino',exact:true});
+  await trainingMenu.click();
+  const elapsed=await page.evaluate(()=>__testRun.elapsed);
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.equal(await page.evaluate(()=>__testRun.elapsed),elapsed,'the encounter is suspended while the selection is open');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>document.activeElement?.id==='runner-canvas');
+  await trainingMenu.click();
+  await page.locator('[data-practice-id="povo"]').click();
+  await page.waitForFunction(()=>__testRun.status==='running'&&__testRun.boss?.type==='povo');
+  await page.waitForFunction(()=>Number(document.getElementById('game-score').textContent.replace(/\D/g,''))>321);
+  await page.evaluate(()=>{
+   const r=__testRun;r.player.hp=1;r.player.y=0;r.shieldFor=r.graceFor=0;
+   r.obstacles=[{type:'barrier',action:'jump',x:r.player.x,width:48,height:80,speed:0}];
+  });
+  await page.waitForFunction(()=>__testRun.status==='over');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('tanahoraflavio.runner.best.metres.v2')),'321','a traversal training score above the record never overwrites it');
+  await trainingMenu.click();
+  await page.locator('[data-practice-id="jones"]').click();
+  await page.waitForFunction(()=>__testRun.boss?.type==='jones');
+  assert.deepEqual(await page.evaluate(()=>__testRun.ownedPowers),['ivermectina'],'switching to an optional encounter starts an independent run');
+  await trainingMenu.click();
+  await page.getByRole('button',{name:'Voltar à corrida',exact:true}).click();
+  await page.waitForFunction(()=>__testRun.status==='running'&&!__testRun.practice&&!__testRun.boss);
+  assert.equal(await page.evaluate(()=>__testRun.bossesDefeated),0);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('tanahoraflavio.runner.best.metres.v2')),'321');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  assert.deepEqual(errors,[]);
+ }finally{await context.close();}
+});
+
 test('a route gap has visible terrain and its own outcome instead of a police capture',async()=>{
  const {context,page,errors}=await open({instrument:true,viewport:{width:900,height:720}});
  try{
@@ -708,7 +795,7 @@ test('HUD do chefão fica no canto direito da pista sem deslocar pista ou contro
 for(const initialSearch of ['', '?ui=20261111-run-controls', '?ui=20261115-custom-controls', '?ui=20261115-wide-game'])test('HTML antigo no cache se atualiza sem travar a inicialização '+initialSearch,async()=>{
  const {context,page,errors}=await open({legacyFirst:true,initialSearch});
  try{
-  await page.waitForURL(url=>url.searchParams.get('ui')==='20261115-campaign-hierarchy', {timeout:4000});
+  await page.waitForURL(url=>url.searchParams.get('ui')==='20261129-practice-menu', {timeout:4000});
   await page.getByRole('button',{name:'Começar corrida',exact:true}).waitFor();
   assert.equal(await page.locator('#game-settings').count(),1);
   assert.match(await page.locator('#days').textContent(),/^\d+$/);
@@ -788,6 +875,7 @@ test('urna 22 mostra prisão e recomeça História automaticamente',async()=>{
   await page.locator('[data-urna-digit="2"]').click();await page.locator('[data-urna-digit="2"]').click();
   await page.locator('#game-urna-confirm').click();
   assert.equal(await page.locator('#game').getAttribute('data-run-state'),'prison');
+  assert.equal(await page.locator('.game-result-battle .game-practice-link').isVisible(),false);
   assert.equal(await page.locator('#game-overlay-title').textContent(),'Flávio foi preso!');
   await page.waitForFunction(()=>__testRun.status==='running'&&__testRun.mode==='story'&&__testRun.bossesDefeated===0,null,{timeout:6000});
   assert.equal(await page.locator('#game-ballot').isVisible(),false);assert.deepEqual(errors,[]);
@@ -1588,6 +1676,32 @@ test('configurações bloqueiam teclas e controles da pista sem gastar supriment
  }finally{await context.close();}
 });
 
+test('nomes acessíveis dos comandos começam pelo rótulo visível, inclusive durante a captura',async()=>{
+ const {context,page}=await open({viewport:{width:390,height:844}});
+ try{
+  await page.getByRole('button',{name:'Começar corrida',exact:true}).waitFor();
+  await page.locator('#game-settings summary').click();
+  const bindings=page.locator('#game-control-bindings button[data-bind-action]');
+  assert.equal(await bindings.count(),24);
+  async function checkLabel(button){
+   const visible=(await button.textContent()).trim();
+   assert.ok(visible,'comando tem rótulo visível');
+   const prefix=visible.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+   assert.equal(await button.and(page.getByRole('button',{name:new RegExp('^'+prefix)})).count(),1,
+    `o nome acessível começa por "${visible}"`);
+  }
+  for(const button of await bindings.all())await checkLabel(button);
+  for(const device of ['keyboard','mouse']){
+   const button=page.locator(`[data-bind-action="jump"][data-bind-device="${device}"]`);
+   await button.click();
+   assert.equal(await button.getAttribute('aria-pressed'),'true');
+   await checkLabel(button);
+   await page.keyboard.press('Escape');
+   await checkLabel(button);
+  }
+ }finally{await context.close();}
+});
+
 for(const viewport of [{width:568,height:320},{width:844,height:390}])test(`engrenagem ampliada cabe em paisagem e Esc cancela a captura: ${viewport.width}px`,async()=>{
  const {context,page,errors}=await open({viewport});
  try{
@@ -1650,16 +1764,16 @@ test('Povo Brasileiro é travessia sem mira, disparo ou barra de vida',async()=>
  }finally{await context.close();}
 });
 
-test('desafio opcional de Sofia começa no mapa paulista sem abrir urna',async()=>{
+test('treino opcional de Sofia começa no mapa paulista sem abrir urna',async()=>{
  const {context,page,errors}=await open({instrument:true,viewport:{width:390,height:844}});
  try{
   await page.getByRole('button',{name:'Começar corrida',exact:true}).waitFor();
-  await page.locator('#game-settings summary').click();
-  await page.getByRole('button',{name:'Sofia Favero · São Paulo',exact:true}).click();
+  await page.locator('#game-mode-chooser').getByRole('button',{name:'Treinar chefões'}).click();
+  await page.locator('[data-practice-id="sofia"]').click();
   await page.waitForFunction(()=>__testRun.boss?.type==='sofia');
   assert.match(await page.locator('#game-stage-name').textContent(),/São Paulo/);
   await page.evaluate(()=>{__testRun.boss.hp=0;});
-  await page.getByText('Desafio concluído!',{exact:true}).waitFor();
+  await page.getByText('Treino concluído!',{exact:true}).waitFor();
   assert.equal(await page.locator('#game-ballot').isVisible(),false);
   assert.deepEqual(errors,[]);
  }finally{await context.close();}

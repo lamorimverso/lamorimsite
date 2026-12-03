@@ -73,7 +73,7 @@ test('manual Story remembers direction and shoots to the left after movement is 
  assert.ok(run.heroShots[0].vx<0);
 });
 
-test('manual Story shots remove ground enemies, not barriers or Endless enemies',()=>{
+test('shots remove hostile ground enemies in manual Story and Endless but not barriers',()=>{
  const story=isolated('story',true),enemy={type:'pf',x:story.player.x+180,width:34,height:44,speed:0,action:'jump'};
  story.obstacles.push(enemy);
  assert.equal(core.attackRun(story),true);step(story,75);
@@ -85,7 +85,8 @@ test('manual Story shots remove ground enemies, not barriers or Endless enemies'
  assert.notEqual(barrier.destroyed,true);
  const endless=isolated('endless',false),endlessEnemy={type:'pf',x:endless.player.x+180,width:34,height:80,speed:0,action:'jump'};
  endless.obstacles.push(endlessEnemy);core.attackRun(endless);step(endless,45);
- assert.notEqual(endlessEnemy.destroyed,true);
+ assert.equal(endlessEnemy.destroyed,true);
+ assert.equal(endless.defeatedEnemies,1);
 });
 
 
@@ -94,4 +95,58 @@ test('Story impact sparkle ends after its short lifetime',()=>{
  run.clearedAt={x:120,remaining:.25};
  step(run,40);
  assert.equal(run.clearedAt,null,'impact feedback must not leave permanent marks on the track');
+});
+
+test('earned heavy weapons trade cadence for power against tough enemies during continuous travel',()=>{
+ for(const mode of ['story','endless']){
+  const light=isolated(mode),heavy=isolated(mode);
+  const target=r=>({type:'army',x:core.heroMuzzleFor(r).x+120,width:40,height:88,speed:0,action:'jump'});
+  const a=target(light),b=target(heavy);
+  light.obstacles.push(a);heavy.obstacles.push(b);
+  assert.ok(core.grantBossPower(heavy,'dino'));
+  assert.equal(core.attackRun(light),true);assert.equal(core.attackRun(heavy),true);
+  assert.ok(heavy.player.attackCooldown>light.player.attackCooldown);
+  assert.ok(heavy.heroShots[0].damage>light.heroShots[0].damage);
+  assert.ok(heavy.heroShots[0].vx<light.heroShots[0].vx);
+  step(light,95);step(heavy,95);
+  assert.ok(a.hitPoints>0&&a.hitPoints<2.4);
+  assert.notEqual(a.destroyed,true);
+  assert.equal(b.destroyed,true);
+  assert.equal(heavy.defeatedEnemies,1);
+  assert.ok(heavy.routeDistance>0);
+ }
+});
+
+test('the homing power tracks the selected ground enemy in both directions in manual Story',()=>{
+ for(const facing of [-1,1]){
+  const run=isolated('story',true);
+  run.player.x=450;
+  core.moveRun(run,facing);core.moveRun(run,0);
+  const muzzle=core.heroMuzzleFor(run,facing),projectileX=muzzle.x+facing*102;
+  const enemy={type:'pf',x:muzzle.x+facing*185-15,width:30,height:44,speed:facing*20,action:'jump'};
+  const projectile={type:'message',x:projectileX-12,width:24,height:20,y:160,speed:0,
+   projectile:true,launched:true,launchX:projectileX,targetX:muzzle.x-10,launchY:160,targetY:160};
+  run.obstacles=[enemy,projectile];
+  assert.ok(core.grantBossPower(run,'lula'));
+  assert.equal(core.attackRun(run),true);
+  step(run,72);
+  assert.equal(enemy.destroyed,true,`ground enemy in direction ${facing}`);
+  assert.equal(run.defeatedEnemies,1);
+  assert.ok(run.obstacles.includes(projectile),'the unrelated aerial attack must remain in play');
+ }
+});
+
+test('the homing power can intercept an aerial shot when its ground target leaves play',()=>{
+ const run=isolated('story',true),muzzle=core.heroMuzzleFor(run);
+ const enemy={type:'pf',x:muzzle.x+170,width:30,height:44,speed:20,action:'jump'};
+ const projectileX=muzzle.x+150,y=muzzle.y+40;
+ const projectile={type:'message',x:projectileX-12,width:24,height:36,y,speed:0,
+  projectile:true,launched:true,launchX:projectileX,targetX:muzzle.x-10,launchY:y,targetY:y};
+ run.obstacles=[enemy,projectile];
+ assert.ok(core.grantBossPower(run,'lula'));
+ assert.equal(core.attackRun(run),true);
+ run.obstacles=[projectile];
+ step(run,90);
+ assert.equal(projectile.destroyed,true);
+ assert.equal(run.defeatedEnemies,0);
 });
