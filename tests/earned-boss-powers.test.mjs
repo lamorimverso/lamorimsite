@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import * as core from '../tanahoraflavio/runner-core.mjs';
+import {advanceHeroShots} from '../tanahoraflavio/runner-projectile-combat.mjs';
 import {legacyBossAt,optionalStoryBossAt,storyBossAt,STORY_ENCOUNTERS} from '../tanahoraflavio/runner-bosses.mjs';
 const make=()=>{const r=core.createRun();core.startRun(r);for(const k of ['nextBossAt','nextRaid','nextObstacle','nextAllyAt','nextSupportAt','nextPower','nextPassport'])r[k]=Infinity;return r;};
 const step=(r,t)=>{for(let i=0;i<t*120&&r.status==='running';i++)core.advanceRun(r,1/120,()=>.5);};
@@ -68,4 +69,21 @@ test('as travessias não entregam armamento nem alteram a arma equipada',()=>{
  const r=make();
  for(const id of ['fiscal','povo','renato-freitas'])assert.equal(core.grantBossPower(r,id),false,id);
  assert.deepEqual(r.ownedPowers,['ivermectina']);assert.equal(r.activePower,'ivermectina');
+});
+
+
+test('martelo herdado amplia temporariamente a colisão real perto do impacto, sem alterar a órbita do Maestro',()=>{
+ for(const target of ['body','projectile'])for(const [id,age,expected] of [
+  ['xandao',.1,false],['xandao',.84,true],['xandao',1.1,false],['maestro',.84,false]
+ ]){
+  const r=make();core.grantBossPower(r,id);assert.equal(core.attackRun(r),true);
+  const shot=r.heroShots[0];Object.assign(shot,{x:200,y:70,vx:0,vy:0,age,flightFor:1});
+  const body=target==='body'?{type:'pf',x:226,width:12,height:90,speed:0}:
+   {type:'message',x:226,width:12,height:12,y:70,speed:0,projectile:true,launched:true};
+  r.obstacles=[body];advanceHeroShots(r,.01);
+  const label=id+'/'+age+'/'+target;
+  assert.equal(!!body.destroyed,expected,label);
+  if(id==='xandao')assert.ok(Math.abs(shot.impactRadius-(expected?16:0))<1e-6,label);
+  else assert.equal(shot.impactRadius,undefined,label);
+ }
 });
