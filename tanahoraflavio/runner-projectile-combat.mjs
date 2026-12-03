@@ -63,14 +63,17 @@ function aimAtProjectile(run,power){
    const time=i/60,anticipated=projectileAt(target,time);
    if((anticipated.x-muzzle.x)*facing<=0)break;
    if(Math.hypot(anticipated.x-muzzle.x,anticipated.y-muzzle.y)<=time*power.speed){
-    const lift=shotLift(power.behavior,Math.min(1,time/Math.max(.15,time)));
+    const lift=shotLift(power.behavior,Math.min(1,time/Math.max(.15,time)),run.activePower);
     return {...anticipated,y:anticipated.y-lift,facing};
    }
   }
  }
  return null;
 }
-function shotLift(behavior,progress){
+function shotLift(behavior,progress,powerId){
+ // Boulos: one long vault followed by two short hops; Guilherme retains three equal arcs.
+ // Both land at the planned interception point without changing the linear aim.
+ if(behavior==='bounce'&&powerId==='boulos')return progress<.5?42*Math.sin(progress*2*Math.PI):18*Math.abs(Math.sin((progress-.5)*4*Math.PI));
  const envelope=Math.sin(Math.PI*progress);
  return behavior==='lob'?60*envelope:behavior==='arc'?30*envelope:behavior==='heavy'?18*envelope:
   behavior==='bounce'?28*Math.abs(Math.sin(progress*Math.PI*3)):behavior==='orbit'?22*Math.sin(progress*Math.PI*4)*envelope:behavior==='gust'?8*Math.sin(progress*Math.PI*5)*envelope:0;
@@ -209,7 +212,7 @@ export function advanceHeroShots(run,dt){
   if(shot.behavior==='return'&&shot.age>shot.flightFor*1.2&&!shot.returned){shot.vx=-shot.vx;shot.vy=-shot.vy*.5;shot.returned=true;}
   shot.x+=shot.vx*dt;
   const progress=Math.min(1,shot.age/(shot.flightFor||1)),previous=Math.min(1,Math.max(0,shot.age-dt)/(shot.flightFor||1));
-  shot.y+=shot.vy*dt+shotLift(shot.behavior,progress)-shotLift(shot.behavior,previous);
+  shot.y+=shot.vy*dt+shotLift(shot.behavior,progress,shot.powerId)-shotLift(shot.behavior,previous,shot.powerId);
   if(shot.age>3||shot.x<-40||shot.x>visibleWidth(run)+40||shot.y<-50||shot.y>360)return false;
   // The inherited hammer peaks near its planned impact, unlike the Maestro's orbit.
   if(shot.powerId==='xandao')shot.impactRadius=16*Math.max(0,1-Math.abs(shot.age/(shot.flightFor||1)-.85)/.15);
