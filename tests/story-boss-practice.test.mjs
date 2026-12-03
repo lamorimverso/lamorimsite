@@ -310,3 +310,17 @@ test('Boulos suitcase reward remains winnable against Simone in Story practice a
   assert.equal(run.lastBoss,'simone',label);
  }
 });
+
+
+test('Ana Elisa panels remain winnable against Xandao across widths and seeds',()=>{
+ for(const width of [480,900])for(const assisted of [false,true])for(const seed of [17,31]){
+  const run=enterPractice('xandao',width,assisted,seed),label=`xandao/panels/${width}/assisted=${assisted}/seed=${seed}`;
+  assert.ok(run.ownedPowers.includes('ana-elisa'),label);assert.equal(core.equipHeroPower(run,'ana-elisa'),true,label);
+  let launched=false;
+  for(let frame=0;frame<120*100&&run.status==='running';frame++){
+   pilotCounter(run);core.advanceRun(run,DT);
+   if(run.heroShots.some(shot=>shot.powerId==='ana-elisa'))launched=true;
+  }
+  assert.ok(launched,label);assert.equal(run.status,'won',label+' '+JSON.stringify(run.lastHit));assert.equal(run.lastBoss,'xandao',label);
+ }
+});

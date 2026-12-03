@@ -6,7 +6,7 @@ import {ROUTE_AMMO} from './runner-supplies.mjs?v=44c67e8a5802';
 import {STORY_OPENING_DISTANCE,storyBossAt,storyPracticeBossAt} from './runner-bosses.mjs?v=a359288d2758';
 import {SCENE_DISTANCE} from './runner-route-data.mjs?v=c4fcfde513ff';
 import {PAIR_RUN_DISTANCE} from './runner-stage-director.mjs?v=66988b8ff9e6';
-import {grantBossPower} from './runner-earned-powers.mjs?v=8b56298034b6';
+import {grantBossPower} from './runner-earned-powers.mjs?v=6fecf60e7bdc';
 
 export const announce = (run,text) => {run.event=text;run.events++;};
 const practiceDistance=(practice,stageDistance)=>practice?STORY_OPENING_DISTANCE+practice.stageIndex*stageDistance+practice.distance:0;
