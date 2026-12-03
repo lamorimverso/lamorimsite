@@ -1,6 +1,6 @@
 import {drawCompleteWeapon} from './runner-weapon-art.mjs?v=f8c6e616b86c';
-import {drawSpecialRunner} from './runner-character-art.mjs?v=fbe66523dfcd';
-export {drawHeroShot} from './runner-character-art.mjs?v=fbe66523dfcd';
+import {drawSpecialRunner} from './runner-character-art.mjs?v=26bed78dcb95';
+export {drawHeroShot} from './runner-character-art.mjs?v=26bed78dcb95';
 import {drawSpriteActor as drawActor} from "./runner-sprites.mjs?v=6eb9a984d6e6";
 import {CAMPAIGN_PROP_COLORS,drawCampaignProp} from './runner-campaign-art.mjs?v=b607bf48f7f7';
 // Personagens em atlas WebP; itens e perigos continuam vetoriais em Canvas.

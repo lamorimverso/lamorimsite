@@ -1,6 +1,6 @@
 import {drawCompleteWeapon} from './runner-weapon-art.mjs?v=f8c6e616b86c';
 import {drawCombatSprite} from './runner-sprites.mjs?v=6eb9a984d6e6';
-import {HERO_POWERS} from './runner-earned-powers.mjs?v=9c3a03f65c5f';
+import {HERO_POWERS} from './runner-earned-powers.mjs?v=8b56298034b6';
 import {combatGeometryFor} from './runner-combat-geometry.mjs?v=bb7820d6e288';
 import {heroActionMuzzleFor} from './runner-hero-actions.mjs?v=540e224a66e3';
 // Essential action timing shared by the hero renderer and physical launch.
