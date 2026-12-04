@@ -65,3 +65,22 @@ jobs:
             ux-captures/*.png
             ux-captures/prompt-experiencia.json
           retention-days: 7
+
+      - name: Package isolated runner Alpha
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/preview/runner-clean-ui-alpha-01'
+        run: |
+          set -eu
+          package="$RUNNER_TEMP/corre-flavio-alpha"
+          mkdir -p "$package"
+          git archive HEAD tanahoraflavio | tar -xf - -C "$package"
+          git rev-parse HEAD > "$package/SHA.txt"
+          printf '%s\n' 'Corre, Flávio! — Alpha isolada, não produção.' 'Na pasta extraída, execute: python3 -m http.server 8765 --bind 127.0.0.1' 'Abra http://127.0.0.1:8765/tanahoraflavio/ no navegador.' > "$package/LEIA-ME.txt"
+          test -s "$package/tanahoraflavio/index.html"
+          test -s "$package/tanahoraflavio/runner-alpha.css"
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/preview/runner-clean-ui-alpha-01'
+        with:
+          name: corre-flavio-runner-alpha
+          path: ${{ runner.temp }}/corre-flavio-alpha/
+          if-no-files-found: error
+          retention-days: 30
