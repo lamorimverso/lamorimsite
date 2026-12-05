@@ -1,4 +1,4 @@
-import {HERO_POWERS} from '../runner-earned-powers.mjs?v=8b56298034b6';
+import {HERO_POWERS} from '../runner-earned-powers.mjs?v=6fecf60e7bdc';
 import {bossProfileFor} from '../runner-boss-profiles.mjs?v=740e8ab135c4';
 export const WIDTH=900,GROUND=344,STEP=1/120,ROUND_SECONDS=60;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));

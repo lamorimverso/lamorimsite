@@ -131,3 +131,26 @@ test('descrições de Rick e Boulos refletem as trajetórias distintas na corrid
  assert.match(HERO_POWERS.rick.description,/expande e contrai/);
  assert.match(HERO_POWERS.boulos.description,/um salto longo e dois curtos/);
 });
+
+
+test('painéis de Ana Elisa abrem e convergem, planilhas de Simone mantêm faixas paralelas',()=>{
+ for(const id of ['ana-elisa','simone']){
+  const r=make();core.resizeRun(r,900);core.grantBossPower(r,id);const ammo=r.ammo;assert.equal(core.attackRun(r),true);
+  const shots=[...r.heroShots],flight=shots[1].flightFor;assert.equal(shots.length,3);assert.equal(r.ammo,ammo-1);
+  for(let i=1;i<=4;i++){
+   advanceHeroShots(r,flight/4);assert.equal(r.heroShots.length,3,id);
+   const u=i/4,expected=id==='ana-elisa'?18*(1-u+Math.sin(Math.PI*u)):18;
+   for(const [j,shot] of shots.entries())assert.ok(Math.abs(shot.y-shots[1].y-(j-1)*expected)<1e-7,id+'/'+u+'/'+j);
+  }
+ }
+});
+
+test('abertura dos painéis intercepta ameaça fora das faixas paralelas de Simone',()=>{
+ for(const id of ['ana-elisa','simone']){
+  const r=make();core.resizeRun(r,900);core.grantBossPower(r,id);core.attackRun(r);
+  const middle=r.heroShots[1];advanceHeroShots(r,middle.flightFor/2);
+  const threat={type:'message',x:middle.x+2,y:middle.y+27,width:2,height:2,speed:0,projectile:true,launched:true};
+  r.obstacles=[threat];advanceHeroShots(r,1/120);
+  assert.equal(!!threat.destroyed,id==='ana-elisa',id);
+ }
+});

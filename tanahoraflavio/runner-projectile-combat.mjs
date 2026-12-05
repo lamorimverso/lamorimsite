@@ -1,8 +1,8 @@
 import {PLAYER,playerX,visibleWidth} from './runner-run-geometry.mjs?v=6561adb004e2';
 import {random,nextSeed} from './runner-random.mjs?v=8de9f87c7593';
-import {heroPowerFor} from './runner-earned-powers.mjs?v=8b56298034b6';
+import {heroPowerFor} from './runner-earned-powers.mjs?v=6fecf60e7bdc';
 import {advanceAmmo} from './runner-supplies.mjs?v=44c67e8a5802';
-import {HERO_SHOT_DURATION,DUEL_CHARGE_SECONDS,heroShotPose} from './runner-hero-shot.mjs?v=bc3be758b572';
+import {HERO_SHOT_DURATION,DUEL_CHARGE_SECONDS,heroShotPose} from './runner-hero-shot.mjs?v=59c44a0739b3';
 import {playerBodyFor} from './runner-body.mjs?v=57ec474fca38';
 import {bossArenaPose,bossCounterWindow} from './runner-bosses.mjs?v=a359288d2758';
 
@@ -78,6 +78,10 @@ function shotLift(behavior,progress,powerId){
  return behavior==='lob'?60*envelope:behavior==='arc'?30*envelope:behavior==='heavy'?18*envelope:
   behavior==='bounce'?28*Math.abs(Math.sin(progress*Math.PI*3)):behavior==='orbit'?22*Math.sin(progress*Math.PI*4)*envelope:behavior==='gust'?8*Math.sin(progress*Math.PI*5)*envelope:0;
 }
+// Ana Elisa's outer panels open briefly, then converge on the original aim line.
+function panelLaneShift(shot,progress){
+ return shot.powerId==='ana-elisa'?(shot.laneOffset||0)*(Math.sin(Math.PI*progress)-progress):0;
+}
 function aimAtBoss(run,power){
  const boss=run.boss;
  if(!boss||boss.traversal||boss.phase==='intro'||boss.hp<=0)return null;
@@ -114,6 +118,7 @@ export function attackRun(run){
   (run.heroShots??=[]).push({type:run.activePower==='ivermectina'?'hero-ivermectina':power.projectiles?.[i]||power.projectile,powerId:run.activePower,
    behavior:power.behavior,x,y:y+offset,originX:x,originY:y+offset,previousX:x,previousY:y+offset,vx,vy,age:0,flightFor:Math.max(.15,distance/power.speed),
    groundTarget:power.behavior==='homing'?target?.groundTarget:null,
+   ...(run.activePower==='ana-elisa'?{laneOffset:offset}:{}),
    radius:power.radius+(charged?4:0),cancels:power.cancels+(charged?1:0),damage:power.damage*(1+(level-1)*.12)*(charged?2.1:1),charged,ammoCost});
  }
  run.ammo-=ammoCost;run.ammoIdleFor=0;run.ammoReloadFor=0;
@@ -212,7 +217,7 @@ export function advanceHeroShots(run,dt){
   if(shot.behavior==='return'&&shot.age>shot.flightFor*1.2&&!shot.returned){shot.vx=-shot.vx;shot.vy=-shot.vy*.5;shot.returned=true;}
   shot.x+=shot.vx*dt;
   const progress=Math.min(1,shot.age/(shot.flightFor||1)),previous=Math.min(1,Math.max(0,shot.age-dt)/(shot.flightFor||1));
-  shot.y+=shot.vy*dt+shotLift(shot.behavior,progress,shot.powerId)-shotLift(shot.behavior,previous,shot.powerId);
+  shot.y+=shot.vy*dt+shotLift(shot.behavior,progress,shot.powerId)-shotLift(shot.behavior,previous,shot.powerId)+panelLaneShift(shot,progress)-panelLaneShift(shot,previous);
   if(shot.age>3||shot.x<-40||shot.x>visibleWidth(run)+40||shot.y<-50||shot.y>360)return false;
   // The inherited hammer peaks near its planned impact, unlike the Maestro's orbit.
   if(shot.powerId==='xandao')shot.impactRadius=16*Math.max(0,1-Math.abs(shot.age/(shot.flightFor||1)-.85)/.15);
